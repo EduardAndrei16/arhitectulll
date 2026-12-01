@@ -1,0 +1,1869 @@
+<title>Velt Noir</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+  /* Layout: contemporary dark glass — bento-style sections, metallic gold gradient, glassmorphism panels, generous curves */
+  :root {
+    --bg: #050404;
+    --bg-elev: #0e0b07;
+    --glass: rgba(255, 255, 255, 0.03);
+    --glass-hi: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(201, 169, 97, 0.18);
+    --ink: #f3ecda;
+    --ink-muted: #9a917d;
+    --ink-faint: #4a4432;
+    --gold-1: #8b6f30;
+    --gold-2: #c9a961;
+    --gold-3: #efd58a;
+    --gold-4: #ffe9b8;
+    --gold-grad: linear-gradient(135deg, #8b6f30 0%, #c9a961 25%, #efd58a 55%, #c9a961 85%, #8b6f30 100%);
+    --gold-grad-anim: linear-gradient(135deg, #8b6f30 0%, #c9a961 20%, #efd58a 40%, #ffe9b8 50%, #efd58a 60%, #c9a961 80%, #8b6f30 100%);
+    --gold-grad-soft: linear-gradient(135deg, rgba(139, 111, 48, 0.2), rgba(239, 213, 138, 0.1));
+    --ease-silk: cubic-bezier(0.19, 1, 0.22, 1);
+    --ease-out: cubic-bezier(0.25, 0.8, 0.25, 1);
+    color-scheme: dark;
+    --radius: 24px;
+    --radius-sm: 14px;
+    --font-display: 'Italiana', 'Times New Roman', serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    padding: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ============ KEYFRAMES ============ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.94); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shimmerGrad {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+  @keyframes floatA {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(40px, -20px) scale(1.05); }
+  }
+  @keyframes floatB {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(-30px, 30px) scale(1.08); }
+  }
+  @keyframes floatC {
+    0%, 100% { transform: translate(0, 0); }
+    50%      { transform: translate(20px, -40px); }
+  }
+  @keyframes pulseDot {
+    0%, 100% { box-shadow: 0 0 12px var(--gold-3), 0 0 0 0 rgba(239, 213, 138, 0.4); }
+    50%      { box-shadow: 0 0 18px var(--gold-3), 0 0 0 8px rgba(239, 213, 138, 0); }
+  }
+  @keyframes rotate360 {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes drawCheck {
+    from { stroke-dashoffset: 40; }
+    to   { stroke-dashoffset: 0; }
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 1s var(--ease-silk), transform 1s var(--ease-silk);
+  }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+  .reveal-stagger > * {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s var(--ease-silk), transform 0.9s var(--ease-silk);
+  }
+  .reveal-stagger.is-visible > * { opacity: 1; transform: translateY(0); }
+  .reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0.05s; }
+  .reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 0.15s; }
+  .reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 0.25s; }
+  .reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 0.35s; }
+  .reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 0.45s; }
+  .reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 0.55s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal-stagger > * { opacity: 1; transform: none; transition: none; }
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  /* Atmospheric glows */
+  .atmo {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .atmo .glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.35;
+    will-change: transform;
+  }
+  .atmo .g1 { top: -200px; left: -100px; width: 600px; height: 600px; background: radial-gradient(circle, #c9a961, transparent 70%); animation: floatA 18s ease-in-out infinite; }
+  .atmo .g2 { top: 40%; right: -200px; width: 700px; height: 700px; background: radial-gradient(circle, #8b6f30, transparent 70%); opacity: 0.22; animation: floatB 22s ease-in-out infinite; }
+  .atmo .g3 { bottom: -200px; left: 30%; width: 500px; height: 500px; background: radial-gradient(circle, #efd58a, transparent 70%); opacity: 0.12; animation: floatC 26s ease-in-out infinite; }
+
+  .wrap {
+    position: relative;
+    z-index: 2;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  /* NAV */
+  .nav-bar {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 15;
+    padding-block: 20px;
+    animation: fadeIn 1s var(--ease-silk) both;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--bg);
+    z-index: 20;
+  }
+  .nav {
+    background: rgba(14, 11, 7, 0.65);
+    border: 1px solid var(--glass-border);
+    border-radius: 100px;
+    padding: 10px 14px 10px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+  }
+  .nav .logo {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.25em;
+    background: var(--gold-grad-anim);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerGrad 8s linear infinite;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.3s var(--ease-out);
+    position: relative;
+  }
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 1px;
+    background: var(--gold-3);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease-silk);
+  }
+  .nav-links a:hover { color: var(--gold-3); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--bg);
+    text-transform: uppercase;
+    text-decoration: none;
+    background: var(--gold-grad-anim);
+    background-size: 200% auto;
+    padding: 11px 20px;
+    border-radius: 100px;
+    font-weight: 500;
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+    animation: shimmerGrad 10s linear infinite;
+    border: 0;
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 30px -10px rgba(201,169,97,0.6); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* HERO */
+  .hero {
+    padding-block: 80px 60px;
+    text-align: center;
+    position: relative;
+  }
+  .hero .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-3);
+    margin-bottom: 36px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: fadeUp 1s var(--ease-silk) 0.1s both;
+  }
+  .hero .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-3); animation: pulseDot 2s ease-in-out infinite; }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(56px, 10vw, 128px);
+    line-height: 0.92;
+    letter-spacing: -0.015em;
+    margin: 0 0 32px;
+    color: var(--ink);
+    text-wrap: balance;
+    letter-spacing: 0.01em;
+    animation: fadeUp 1.2s var(--ease-silk) 0.25s both;
+  }
+  .hero h1 .grad {
+    background: var(--gold-grad-anim);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+    animation: shimmerGrad 6s linear infinite;
+  }
+  .hero p {
+    font-size: 19px;
+    color: var(--ink-muted);
+    max-width: 58ch;
+    margin: 0 auto 44px;
+    line-height: 1.6;
+    animation: fadeUp 1.2s var(--ease-silk) 0.45s both;
+  }
+  .hero-cta { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; animation: fadeUp 1.2s var(--ease-silk) 0.65s both; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 100px;
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+    font-weight: 500;
+    cursor: pointer;
+    font-family: var(--font-body);
+    border: 0;
+  }
+  .btn .arrow { transition: transform 0.3s var(--ease-silk); }
+  .btn:hover .arrow { transform: translateX(4px); }
+  .btn.primary {
+    background: var(--gold-grad-anim);
+    background-size: 200% auto;
+    color: var(--bg);
+    box-shadow: 0 10px 40px -10px rgba(201, 169, 97, 0.5);
+    animation: shimmerGrad 10s linear infinite;
+  }
+  .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 16px 50px -10px rgba(201, 169, 97, 0.7); }
+  .btn.ghost {
+    background: var(--glass);
+    color: var(--ink);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .btn.ghost:hover { border-color: var(--gold-3); color: var(--gold-3); transform: translateY(-2px); }
+
+  /* STATS strip */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding-bottom: 80px;
+  }
+  @media (max-width: 720px) { .stat-strip { grid-template-columns: repeat(2, 1fr); } }
+  .stat-cell {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    padding: 24px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.4s var(--ease-silk), border-color 0.4s var(--ease-silk);
+  }
+  .stat-cell:hover { transform: translateY(-4px); border-color: rgba(201,169,97,0.4); }
+  .stat-cell .big {
+    font-family: var(--font-display);
+    font-size: 40px;
+    line-height: 1;
+    background: var(--gold-grad-anim);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 8px;
+    animation: shimmerGrad 8s linear infinite;
+  }
+  .stat-cell .lab {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+
+  /* SECTION HEADS */
+  section { padding-block: 80px 20px; position: relative; }
+  .sec-head {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .sec-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold-3);
+    text-transform: uppercase;
+    background: rgba(201, 169, 97, 0.08);
+    border: 1px solid var(--glass-border);
+    border-radius: 100px;
+    padding: 6px 16px;
+    margin-bottom: 20px;
+  }
+  .sec-head h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.02;
+    margin: 0 0 20px;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+  .sec-head h2 .grad {
+    background: var(--gold-grad-anim);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerGrad 8s linear infinite;
+  }
+  .sec-head p {
+    font-size: 17px;
+    color: var(--ink-muted);
+    max-width: 58ch;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* PACKAGES (glass cards) */
+  .packs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 860px) { .packs { grid-template-columns: 1fr; } }
+  .pack {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: transform 0.5s var(--ease-silk), border-color 0.5s var(--ease-silk), box-shadow 0.5s var(--ease-silk);
+    overflow: hidden;
+  }
+  .pack::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(201, 169, 97, 0.1), transparent 60%);
+    pointer-events: none;
+    transition: opacity 0.5s var(--ease-silk);
+  }
+  .pack:hover { transform: translateY(-8px); border-color: rgba(201, 169, 97, 0.5); box-shadow: 0 30px 60px -20px rgba(201, 169, 97, 0.25); }
+  .pack:hover::before { opacity: 1.5; }
+  .pack.featured {
+    background: linear-gradient(145deg, rgba(201, 169, 97, 0.12), rgba(139, 111, 48, 0.04));
+    border: 1px solid rgba(201, 169, 97, 0.5);
+    box-shadow: 0 30px 80px -30px rgba(201, 169, 97, 0.4);
+  }
+  .pack .ribbon {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--bg);
+    text-transform: uppercase;
+    background: var(--gold-grad-anim);
+    background-size: 200% auto;
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-weight: 600;
+    animation: shimmerGrad 6s linear infinite;
+  }
+  .pack-tier-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .pack-tier-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--glass-hi);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--gold-3);
+    transition: transform 0.5s var(--ease-silk), background 0.5s var(--ease-silk);
+  }
+  .pack:hover .pack-tier-badge { transform: scale(1.1) rotate(-6deg); background: rgba(201,169,97,0.15); }
+  .pack-tier-name {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--gold-3);
+    text-transform: uppercase;
+  }
+  .pack h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 42px;
+    color: var(--ink);
+    margin: 0 0 24px;
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+  .pack-price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .pack-price .cur {
+    font-family: var(--font-display);
+    font-size: 24px;
+    color: var(--gold-3);
+  }
+  .pack-price .num {
+    font-family: var(--font-display);
+    font-size: 64px;
+    line-height: 1;
+    background: var(--gold-grad-anim);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.01em;
+    animation: shimmerGrad 8s linear infinite;
+  }
+  .pack-unit {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .pack ul {
+    list-style: none;
+    padding: 24px 0 0;
+    margin: 0 0 32px;
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+  .pack ul li {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.5;
+    padding-left: 28px;
+    position: relative;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.6s var(--ease-silk), transform 0.6s var(--ease-silk);
+  }
+  .is-visible .pack ul li { opacity: 1; transform: translateX(0); }
+  .is-visible .pack ul li:nth-child(1) { transition-delay: 0.1s; }
+  .is-visible .pack ul li:nth-child(2) { transition-delay: 0.18s; }
+  .is-visible .pack ul li:nth-child(3) { transition-delay: 0.26s; }
+  .is-visible .pack ul li:nth-child(4) { transition-delay: 0.34s; }
+  .is-visible .pack ul li:nth-child(5) { transition-delay: 0.42s; }
+  .is-visible .pack ul li:nth-child(6) { transition-delay: 0.5s; }
+  .is-visible .pack ul li:nth-child(7) { transition-delay: 0.58s; }
+  .pack ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 14px;
+    height: 10px;
+    border-left: 2px solid var(--gold-3);
+    border-bottom: 2px solid var(--gold-3);
+    transform: rotate(-45deg);
+    opacity: 0.8;
+  }
+
+  /* BENTO SECTION */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 860px) { .bento { grid-template-columns: 1fr; } }
+  .bento-cell {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    padding: 40px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.5s var(--ease-silk), border-color 0.5s var(--ease-silk);
+  }
+  .bento-cell:hover { transform: translateY(-6px); border-color: rgba(201,169,97,0.4); }
+  .bento-cell.c1 { grid-column: span 7; }
+  .bento-cell.c2 { grid-column: span 5; }
+  @media (max-width: 860px) { .bento-cell.c1, .bento-cell.c2 { grid-column: span 1; } }
+  .bento-cell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--gold-grad-soft);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .bento-cell > * { position: relative; z-index: 1; }
+  .bento-cell .icon-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--glass-hi);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-3);
+    margin-bottom: 24px;
+    transition: transform 0.5s var(--ease-silk);
+  }
+  .bento-cell:hover .icon-circle { transform: scale(1.08) rotate(-6deg); }
+  .bento-cell h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 40px;
+    color: var(--ink);
+    margin: 0 0 16px;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+  }
+  .bento-cell p {
+    font-size: 15px;
+    color: var(--ink-muted);
+    line-height: 1.65;
+    margin: 0 0 28px;
+    max-width: 48ch;
+  }
+  .bento-cell .price-xl {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+  .bento-cell .price-xl .cur {
+    font-family: var(--font-display);
+    font-size: 24px;
+    color: var(--gold-3);
+  }
+  .bento-cell .price-xl .num {
+    font-family: var(--font-display);
+    font-size: 72px;
+    line-height: 1;
+    background: var(--gold-grad-anim);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerGrad 8s linear infinite;
+  }
+  .bento-cell .price-xl .unit {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    margin-left: 10px;
+    align-self: center;
+  }
+
+  /* PROMO GRID */
+  .promo-bento {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 580px) { .promo-bento { grid-template-columns: 1fr; } }
+  .promo-item {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    padding: 32px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.4s var(--ease-silk), border-color 0.4s var(--ease-silk), box-shadow 0.4s var(--ease-silk);
+  }
+  .promo-item:hover { transform: translateY(-6px); border-color: rgba(201, 169, 97, 0.4); box-shadow: 0 20px 40px -20px rgba(201,169,97,0.3); }
+  .promo-item .num {
+    font-family: var(--font-display);
+    font-size: 24px;
+    background: var(--gold-grad-anim);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: block;
+    margin-bottom: 16px;
+    letter-spacing: 0.1em;
+    animation: shimmerGrad 8s linear infinite;
+  }
+  .promo-item h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 26px;
+    color: var(--ink);
+    margin: 0 0 12px;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+  }
+  .promo-item p {
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* CONTACT GLASS */
+  .contact-glass {
+    background: linear-gradient(145deg, rgba(201, 169, 97, 0.1), rgba(139, 111, 48, 0.02));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    padding: 72px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  @media (max-width: 640px) { .contact-glass { padding: 48px 24px; } }
+  .contact-glass::before {
+    content: "";
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(239, 213, 138, 0.3), transparent 60%);
+    pointer-events: none;
+    animation: floatA 14s ease-in-out infinite;
+  }
+  .contact-glass h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(40px, 5.5vw, 68px);
+    margin: 0 0 20px;
+    color: var(--ink);
+    position: relative;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+  .contact-glass h2 .grad {
+    background: var(--gold-grad-anim);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerGrad 8s linear infinite;
+  }
+  .contact-glass .lead {
+    font-size: 17px;
+    color: var(--ink-muted);
+    max-width: 52ch;
+    margin: 0 auto 48px;
+    line-height: 1.6;
+    position: relative;
+  }
+  .contact-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 680px;
+    margin: 0 auto;
+    position: relative;
+  }
+  @media (max-width: 580px) { .contact-cards { grid-template-columns: 1fr; } }
+  .contact-card {
+    background: rgba(5, 4, 4, 0.5);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    padding: 28px 24px;
+    text-align: left;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: transform 0.4s var(--ease-silk), border-color 0.4s var(--ease-silk);
+    text-decoration: none;
+    display: block;
+  }
+  .contact-card:hover { transform: translateY(-4px); border-color: rgba(201, 169, 97, 0.5); }
+  .contact-card .lbl {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--gold-3);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .contact-card .val {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+    word-break: break-all;
+    line-height: 1.2;
+  }
+
+  footer {
+    padding: 48px 0 44px;
+    text-align: center;
+    margin-top: 64px;
+    border-top: 1px solid var(--glass-border);
+  }
+  footer .logo-s {
+    font-family: var(--font-display);
+    font-size: 20px;
+    letter-spacing: 0.35em;
+    background: var(--gold-grad-anim);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 12px;
+    animation: shimmerGrad 10s linear infinite;
+  }
+  footer .meta {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+
+  /* ============ MODAL / BOOKING FLOW ============ */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 1, 1, 0.75);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+    animation: fadeIn 0.4s var(--ease-silk);
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: linear-gradient(145deg, rgba(22, 17, 10, 0.95), rgba(14, 11, 7, 0.9));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    max-width: 640px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 50px 120px -30px rgba(0,0,0,0.9), 0 0 80px -20px rgba(201,169,97,0.3);
+    animation: scaleIn 0.5s var(--ease-silk);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+  .modal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+    background: radial-gradient(circle at top right, rgba(239, 213, 138, 0.12), transparent 55%),
+                radial-gradient(circle at bottom left, rgba(139, 111, 48, 0.1), transparent 55%);
+    pointer-events: none;
+  }
+  .modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--glass-border);
+    color: var(--ink-muted);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s var(--ease-out);
+    z-index: 2;
+  }
+  .modal-close:hover { color: var(--gold-3); border-color: var(--gold-3); transform: rotate(90deg); }
+  .modal-body { padding: 56px 44px 44px; position: relative; z-index: 1; }
+  @media (max-width: 500px) { .modal-body { padding: 48px 24px 32px; } }
+
+  .modal-stepper {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+  .modal-stepper .dot {
+    flex: 1;
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    transition: background 0.5s var(--ease-silk);
+  }
+  .modal-stepper .dot.done { background: var(--gold-2); }
+  .modal-stepper .dot.active { background: var(--gold-grad-anim); background-size: 200% auto; animation: shimmerGrad 4s linear infinite; }
+
+  .modal-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-3);
+    margin-bottom: 16px;
+  }
+  .modal h3.modal-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.02;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    margin: 0 0 14px;
+  }
+  .modal h3.modal-title .grad {
+    background: var(--gold-grad-anim);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerGrad 6s linear infinite;
+  }
+  .modal-sub {
+    font-size: 15px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    margin: 0 0 28px;
+    max-width: 48ch;
+  }
+
+  .modal-step { display: none; animation: fadeUp 0.6s var(--ease-silk); }
+  .modal-step.active { display: block; }
+
+  /* Payment form */
+  .pay-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    background: rgba(201,169,97,0.06);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 24px;
+  }
+  .pay-summary .label {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--gold-3);
+    text-transform: uppercase;
+  }
+  .pay-summary .amount {
+    font-family: var(--font-display);
+    font-size: 40px;
+    line-height: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    background: var(--gold-grad-anim);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerGrad 6s linear infinite;
+  }
+  .pay-summary .amount .cur { font-size: 22px; }
+
+  .form-row { display: flex; flex-direction: column; margin-bottom: 18px; }
+  .form-row.row-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--gold-3);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .form-input {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 100px;
+    color: var(--ink);
+    padding: 14px 20px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    transition: border 0.3s var(--ease-out), background 0.3s var(--ease-out);
+    width: 100%;
+  }
+  .form-input:focus {
+    outline: none;
+    border-color: var(--gold-3);
+    background: rgba(255,255,255,0.06);
+  }
+  .form-input::placeholder { color: var(--ink-faint); }
+
+  .pay-brands {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .pay-brands .brand {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--ink-muted);
+    padding: 5px 12px;
+    border: 1px solid var(--glass-border);
+    border-radius: 100px;
+    text-transform: uppercase;
+    background: var(--glass);
+  }
+  .pay-notice {
+    font-size: 12px;
+    color: var(--ink-faint);
+    font-style: italic;
+    margin: 12px 0 22px;
+    line-height: 1.5;
+    padding: 12px 16px;
+    background: rgba(201,169,97,0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .btn-wide {
+    width: 100%;
+    justify-content: center;
+    padding: 18px 28px;
+  }
+  .btn[disabled] { opacity: 0.5; pointer-events: none; cursor: not-allowed; }
+
+  /* Calendar */
+  .cal {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    padding: 24px;
+  }
+  .cal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .cal-month {
+    font-family: var(--font-display);
+    font-size: 24px;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+  .cal-nav { display: flex; gap: 8px; }
+  .cal-nav button {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: var(--ink-muted);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cal-nav button:hover:not([disabled]) { color: var(--gold-3); border-color: var(--gold-3); }
+  .cal-nav button[disabled] { opacity: 0.3; cursor: not-allowed; }
+  .cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .cal-weekdays div {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold-3);
+    text-transform: uppercase;
+    padding: 4px 0;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .cal-day {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out);
+  }
+  .cal-day:hover:not([disabled]):not(.selected) {
+    border-color: var(--gold-3);
+    color: var(--gold-3);
+  }
+  .cal-day[disabled] {
+    color: var(--ink-faint);
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+  .cal-day.empty { visibility: hidden; }
+  .cal-day.today { color: var(--gold-3); }
+  .cal-day.selected {
+    background: var(--gold-grad);
+    color: var(--bg);
+    border-color: var(--gold-3);
+    font-weight: 500;
+  }
+
+  /* Slot grid */
+  .slots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 500px) { .slots { grid-template-columns: repeat(2, 1fr); } }
+  .slot {
+    padding: 14px 10px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 100px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 18px;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out);
+    text-align: center;
+  }
+  .slot:hover:not([disabled]):not(.selected) { border-color: var(--gold-3); color: var(--gold-3); }
+  .slot[disabled] {
+    opacity: 0.35;
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+  .slot.selected {
+    background: var(--gold-grad);
+    color: var(--bg);
+    border-color: var(--gold-3);
+  }
+
+  .pick-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border: 1px solid var(--glass-border);
+    border-radius: 100px;
+    margin: 20px 0;
+    background: var(--glass);
+  }
+  .pick-summary .k {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+  .pick-summary .v {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--gold-3);
+  }
+
+  /* Success */
+  .success-mark {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 24px;
+    border: 1px solid var(--gold-3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: rgba(201,169,97,0.08);
+    animation: pulseDot 2.4s ease-in-out infinite;
+  }
+  .success-mark svg {
+    width: 44px;
+    height: 44px;
+    stroke: var(--gold-3);
+    stroke-width: 2;
+    fill: none;
+  }
+  .success-mark svg path {
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    animation: drawCheck 0.9s var(--ease-silk) 0.3s forwards;
+  }
+  .success-detail {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    padding: 18px 22px;
+    margin: 14px 0;
+  }
+  .success-detail .k {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--gold-3);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .success-detail .v {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--ink);
+    display: block;
+    letter-spacing: 0.01em;
+  }
+
+  .spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(10,9,8,0.3);
+    border-top-color: var(--bg);
+    border-radius: 50%;
+    animation: rotate360 0.8s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+  }
+</style>
+
+<div class="atmo">
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <div class="glow g3"></div>
+</div>
+
+<div class="wrap">
+  <div class="nav-bar">
+    <nav class="nav">
+      <div class="logo">VELT PRIVATE</div>
+      <ul class="nav-links">
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#before">Consultation</a></li>
+        <li><a href="#protection">Protection</a></li>
+        <li><a href="#services">Services</a></li>
+      </ul>
+      <button type="button" class="nav-cta" data-open-booking>Contact</button>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span>Private service · available 24/7</div>
+    <h1>Your accounts,<br><span class="grad">treated as an asset</span>.</h1>
+    <p>We recover closed or blocked social media accounts and build permanent protection around the active ones. Method, discretion, results — no intermediaries.</p>
+    <div class="hero-cta">
+      <a href="#packages" class="btn primary">View packages <span class="arrow">→</span></a>
+      <button type="button" class="btn ghost" data-open-booking>Schedule a consultation</button>
+    </div>
+  </section>
+
+  <div class="stat-strip reveal-stagger">
+    <div class="stat-cell">
+      <div class="big">24/7</div>
+      <div class="lab">Availability</div>
+    </div>
+    <div class="stat-cell">
+      <div class="big" data-count="30">30</div>
+      <div class="lab">Days of protection</div>
+    </div>
+    <div class="stat-cell">
+      <div class="big">1:1</div>
+      <div class="lab">Dedicated specialist</div>
+    </div>
+    <div class="stat-cell">
+      <div class="big">∞</div>
+      <div class="lab">Confidentiality</div>
+    </div>
+  </div>
+
+  <section id="packages" class="reveal">
+    <div class="sec-head">
+      <div class="sec-tag">Recovery packages</div>
+      <h2>Three levels of <span class="grad">intervention</span></h2>
+      <p>Every package includes full assessment, a dedicated specialist and a final report. Higher tiers add direct platform negotiation, legal documentation and extended guarantees.</p>
+    </div>
+
+    <div class="packs">
+      <div class="pack">
+        <div class="pack-tier-row">
+          <div class="pack-tier-badge">I</div>
+          <div class="pack-tier-name">Standard</div>
+        </div>
+        <h3>Standard</h3>
+        <div class="pack-price"><span class="cur">€</span><span class="num">1 299</span></div>
+        <div class="pack-unit">One-time fee</div>
+        <ul>
+          <li>Detailed analysis of the blocked account</li>
+          <li>Identification of the exact cause</li>
+          <li>Specialist assistance by email</li>
+          <li>Personalized recovery plan</li>
+          <li>Final intervention report</li>
+        </ul>
+        <button type="button" class="btn ghost" data-open-booking data-plan="Standard" data-price="1299" data-flow="package" style="justify-content:center;">Request Standard</button>
+      </div>
+
+      <div class="pack featured">
+        <div class="ribbon">★ Recommended</div>
+        <div class="pack-tier-row">
+          <div class="pack-tier-badge">II</div>
+          <div class="pack-tier-name">Advanced</div>
+        </div>
+        <h3>Advanced</h3>
+        <div class="pack-price"><span class="cur">€</span><span class="num">2 099</span></div>
+        <div class="pack-unit">One-time fee</div>
+        <ul>
+          <li>Everything in Standard</li>
+          <li>Advanced negotiation with the platform</li>
+          <li>Legal documentation prepared</li>
+          <li>Direct phone consultation</li>
+          <li>Priority case resolution</li>
+          <li>15 days of post-recovery support</li>
+        </ul>
+        <button type="button" class="btn primary" data-open-booking data-plan="Advanced" data-price="2099" data-flow="package" style="justify-content:center;">Request Advanced</button>
+      </div>
+
+      <div class="pack">
+        <div class="pack-tier-row">
+          <div class="pack-tier-badge">III</div>
+          <div class="pack-tier-name">Exclusive</div>
+        </div>
+        <h3>Exclusive</h3>
+        <div class="pack-price"><span class="cur">€</span><span class="num">3 899</span></div>
+        <div class="pack-unit">One-time fee</div>
+        <ul>
+          <li>Everything in Advanced</li>
+          <li>Dedicated 24/7 specialist</li>
+          <li>Direct channel with the platform</li>
+          <li>Written recovery guarantee</li>
+          <li>Full security audit</li>
+          <li>30 days of post-recovery support</li>
+          <li>Brand rehabilitation assistance</li>
+        </ul>
+        <button type="button" class="btn ghost" data-open-booking data-plan="Exclusive" data-price="3899" data-flow="package" style="justify-content:center;">Request Exclusive</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="before" class="reveal">
+    <div class="sec-head">
+      <div class="sec-tag">Before &amp; after</div>
+      <h2>First we <span class="grad">assess</span>, then we <span class="grad">protect</span></h2>
+      <p>The collaboration begins with an evaluation call. For active accounts, we offer monthly protection that steps in the moment it is needed.</p>
+    </div>
+
+    <div class="bento">
+      <div class="bento-cell c1">
+        <div class="icon-circle">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M3 10h18M8 3v4M16 3v4" />
+            <circle cx="8" cy="15" r="1" fill="currentColor"/>
+            <circle cx="12" cy="15" r="1" fill="currentColor"/>
+            <circle cx="16" cy="15" r="1" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3>Scheduled consultation</h3>
+        <p>45 minutes with a specialist. We assess the account, identify the risks and prepare a tailored action plan. The fee is fully credited against any package you choose afterwards.</p>
+        <div class="price-xl">
+          <span class="cur">€</span>
+          <span class="num">299</span>
+          <span class="unit">per session</span>
+        </div>
+        <button type="button" class="btn primary" data-open-booking data-plan="Consultation">Schedule now <span class="arrow">→</span></button>
+      </div>
+
+      <div class="bento-cell c2" id="protection">
+        <div class="icon-circle">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path d="M12 3L4 6v6c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V6l-8-3z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+        </div>
+        <h3>Monthly<br>protection</h3>
+        <p>30 days of continuous monitoring. If a block occurs, recovery is included — at no extra cost.</p>
+        <div class="price-xl">
+          <span class="cur">€</span>
+          <span class="num">699</span>
+        </div>
+        <div style="font-size: 11px; letter-spacing: 0.22em; color: var(--ink-muted); text-transform: uppercase; margin-bottom: 24px;">per month</div>
+        <button type="button" class="btn primary" data-open-booking data-plan="Monthly Protection" data-price="699" data-flow="package">Activate <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="reveal">
+    <div class="sec-head">
+      <div class="sec-tag">Related services</div>
+      <h2>Social media promotion &amp; <span class="grad">management</span></h2>
+      <p>For clients who want a consolidated presence, we offer dedicated services for strategy, management and growth of active accounts.</p>
+    </div>
+
+    <div class="promo-bento reveal-stagger">
+      <div class="promo-item">
+        <span class="num">01</span>
+        <h4>Content strategy</h4>
+        <p>Monthly editorial plan, visual direction, posting calendar and key themes built around your brand.</p>
+      </div>
+      <div class="promo-item">
+        <span class="num">02</span>
+        <h4>Professional management</h4>
+        <p>Daily operation, rapid replies, moderation and qualified interaction with your audience.</p>
+      </div>
+      <div class="promo-item">
+        <span class="num">03</span>
+        <h4>Paid campaigns</h4>
+        <p>Precise targeting, careful budgeting, refined creatives and transparent reporting.</p>
+      </div>
+      <div class="promo-item">
+        <span class="num">04</span>
+        <h4>Audience growth</h4>
+        <p>Organic growth, curated collaborations and development of an authentic community.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <div class="contact-glass">
+      <h2>A single <span class="grad">point of contact</span>.<br>Reply within 24 hours.</h2>
+      <p class="lead">Direct access to the team through our official channels. No agents, no intermediaries, no communication through third parties.</p>
+
+      <div class="contact-cards">
+        <a class="contact-card" href="mailto:velt_exclusive@yahoo.com">
+          <div class="lbl">Private email</div>
+          <div class="val">velt_exclusive<br>@yahoo.com</div>
+        </a>
+        <a class="contact-card" href="https://www.instagram.com/velt_private" target="_blank" rel="noopener">
+          <div class="lbl">Instagram</div>
+          <div class="val">@velt_private</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo-s">VELT PRIVATE</div>
+    <div class="meta">© 2026 · Discretion guaranteed · All rights reserved</div>
+  </footer>
+</div>
+
+<!-- ============ BOOKING MODAL ============ -->
+<div class="modal-backdrop" id="booking-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+  <div class="modal">
+    <button type="button" class="modal-close" data-close-booking aria-label="Close">✕</button>
+    <div class="modal-body">
+
+      <div class="modal-stepper" id="modal-stepper">
+        <div class="dot active" data-dot="1"></div>
+        <div class="dot" data-dot="2"></div>
+        <div class="dot" data-dot="3"></div>
+        <div class="dot" data-dot="4"></div>
+      </div>
+
+      <!-- Step 1: Payment -->
+      <div class="modal-step active" data-step="1">
+        <div class="modal-eyebrow" id="pay-eyebrow">Step 1 of 3 · Secure payment</div>
+        <h3 class="modal-title" id="booking-title">A <span class="grad">€299</span> fee secures your slot.</h3>
+        <p class="modal-sub" id="pay-sub">The consultation fee is required to confirm the booking. It is fully credited against any package you choose afterwards. Choose a date and time in the next step.</p>
+
+        <div class="pay-summary">
+          <div>
+            <div class="label" id="plan-label">Consultation · 45 minutes</div>
+          </div>
+          <div class="amount"><span class="cur">€</span><span id="pay-amount">299</span></div>
+        </div>
+
+        <div class="pay-brands">
+          <span class="brand">Visa</span>
+          <span class="brand">Mastercard</span>
+          <span class="brand">Amex</span>
+          <span class="brand">Apple Pay</span>
+        </div>
+
+        <form id="pay-form" novalidate>
+          <div class="form-row">
+            <label class="form-label" for="pay-name">Cardholder name</label>
+            <input class="form-input" type="text" id="pay-name" placeholder="FIRST LAST" autocomplete="cc-name" required>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="pay-number">Card number</label>
+            <input class="form-input" type="text" id="pay-number" placeholder="4242 4242 4242 4242" inputmode="numeric" autocomplete="cc-number" required>
+          </div>
+          <div class="form-row row-split">
+            <div>
+              <label class="form-label" for="pay-exp">Expiry</label>
+              <input class="form-input" type="text" id="pay-exp" placeholder="MM / YY" inputmode="numeric" autocomplete="cc-exp" required>
+            </div>
+            <div>
+              <label class="form-label" for="pay-cvv">CVV</label>
+              <input class="form-input" type="text" id="pay-cvv" placeholder="•••" inputmode="numeric" autocomplete="cc-csc" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="pay-email">Email for confirmation</label>
+            <input class="form-input" type="email" id="pay-email" placeholder="you@domain.com" autocomplete="email" required>
+          </div>
+
+          <p class="pay-notice">Demonstration flow. No real charge is made — this environment does not process real payments. Any 16-digit number with a future expiry and a 3-digit CVV will be accepted.</p>
+
+          <button type="submit" class="btn primary btn-wide" id="pay-submit">
+            <span class="btn-label">Pay €299 &amp; continue</span>
+            <span class="arrow">→</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Step 2: Calendar -->
+      <div class="modal-step" data-step="2">
+        <div class="modal-eyebrow">Step 2 of 3 · Choose a date</div>
+        <h3 class="modal-title">Pick a day that <span class="grad">suits you</span>.</h3>
+        <p class="modal-sub">Bookings are available Monday to Friday. Our specialist will reach out via email before the session.</p>
+
+        <div class="cal">
+          <div class="cal-head">
+            <div class="cal-month" id="cal-month-label">—</div>
+            <div class="cal-nav">
+              <button type="button" id="cal-prev" aria-label="Previous month">‹</button>
+              <button type="button" id="cal-next" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <div class="cal-weekdays">
+            <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+        </div>
+      </div>
+
+      <!-- Step 3: Time slot -->
+      <div class="modal-step" data-step="3">
+        <div class="modal-eyebrow">Step 3 of 3 · Choose a time</div>
+        <h3 class="modal-title">An <span class="grad">available</span> slot.</h3>
+        <p class="modal-sub">Each session lasts 45 minutes. All times are Europe / Bucharest.</p>
+
+        <div class="pick-summary">
+          <div class="k">Selected date</div>
+          <div class="v" id="sel-date-label">—</div>
+        </div>
+
+        <div class="slots" id="slots-grid"></div>
+
+        <button type="button" class="btn primary btn-wide" id="confirm-slot" disabled>
+          <span class="btn-label">Confirm booking</span>
+          <span class="arrow">→</span>
+        </button>
+      </div>
+
+      <!-- Step 4: Confirmation -->
+      <div class="modal-step" data-step="4">
+        <div class="success-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg>
+        </div>
+        <h3 class="modal-title" id="confirm-title" style="text-align:center;">Your slot is <span class="grad">confirmed</span>.</h3>
+        <p class="modal-sub" id="confirm-sub" style="text-align:center; margin-left:auto; margin-right:auto;">A confirmation and a calendar invite have been sent to your email. Our specialist will reach out shortly before the call.</p>
+
+        <div class="success-detail" id="row-plan" style="display:none;">
+          <span class="k">Package</span>
+          <span class="v" id="final-plan">—</span>
+        </div>
+        <div class="success-detail" id="row-when">
+          <span class="k">Date &amp; time</span>
+          <span class="v" id="final-when">—</span>
+        </div>
+        <div class="success-detail">
+          <span class="k">Email</span>
+          <span class="v" id="final-email">—</span>
+        </div>
+        <div class="success-detail">
+          <span class="k">Reference</span>
+          <span class="v" id="final-ref">—</span>
+        </div>
+
+        <button type="button" class="btn primary btn-wide" data-close-booking style="margin-top:14px;">
+          <span class="btn-label">Close</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  /* -------- Scroll reveals -------- */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => observer.observe(el));
+
+  /* -------- Stat counter -------- */
+  const counters = document.querySelectorAll('[data-count]');
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = +el.dataset.count;
+      const dur = 1400;
+      const start = performance.now();
+      function tick(t) {
+        const p = Math.min(1, (t - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased);
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      counterObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObs.observe(c));
+
+  /* -------- Booking modal -------- */
+  const modal = document.getElementById('booking-modal');
+  const steps = modal.querySelectorAll('.modal-step');
+  const stepper = document.getElementById('modal-stepper');
+  const dots = stepper.querySelectorAll('.dot');
+  const paySubmit = document.getElementById('pay-submit');
+  let currentStep = 1;
+  let currentFlow = 'consultation';
+  let currentPlan = 'Consultation';
+  let currentPrice = 299;
+  let selectedDate = null;
+  let selectedSlot = null;
+
+  function fmtPrice(p) { return p.toLocaleString('en-US').replace(/,/g, ' '); }
+
+  function openModal(trigger) {
+    const data = trigger ? trigger.dataset : {};
+    const plan = data.plan || 'Consultation';
+    const price = +(data.price) || 299;
+    const flow = data.flow === 'package' ? 'package' : 'consultation';
+    currentFlow = flow;
+    currentPlan = plan;
+    currentPrice = price;
+    const priceStr = fmtPrice(price);
+    const isPkg = flow === 'package';
+
+    if (isPkg) {
+      document.getElementById('plan-label').textContent = `${plan} package`;
+      document.getElementById('booking-title').innerHTML = `Confirm your <span class="grad">${plan}</span> order.`;
+      document.getElementById('pay-sub').textContent = `Secure payment for the ${plan} package. Your specialist will reach out within 24 hours to onboard you and coordinate any included sessions.`;
+      document.getElementById('pay-eyebrow').textContent = 'Step 1 of 2 · Secure payment';
+      paySubmit.querySelector('.btn-label').textContent = `Pay €${priceStr} & confirm order`;
+    } else {
+      document.getElementById('plan-label').textContent = plan === 'Consultation' ? 'Consultation · 45 minutes' : `${plan} · deposit · 45 minutes`;
+      document.getElementById('booking-title').innerHTML = `A <span class="grad">€${priceStr}</span> fee secures your slot.`;
+      document.getElementById('pay-sub').textContent = 'The consultation fee is required to confirm the booking. It is fully credited against any package you choose afterwards. Choose a date and time in the next step.';
+      document.getElementById('pay-eyebrow').textContent = 'Step 1 of 3 · Secure payment';
+      paySubmit.querySelector('.btn-label').textContent = `Pay €${priceStr} & continue`;
+    }
+    document.getElementById('pay-amount').textContent = priceStr;
+
+    dots.forEach(d => {
+      const i = +d.dataset.dot;
+      if (i === 2 || i === 3) d.style.display = isPkg ? 'none' : '';
+    });
+
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    goStep(1);
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  function goStep(n) {
+    currentStep = n;
+    steps.forEach(s => s.classList.toggle('active', +s.dataset.step === n));
+    dots.forEach(d => {
+      const i = +d.dataset.dot;
+      d.classList.toggle('done', i < n);
+      d.classList.toggle('active', i === n);
+    });
+  }
+
+  document.querySelectorAll('[data-open-booking]').forEach(b => {
+    b.addEventListener('click', (e) => { e.preventDefault(); openModal(b); });
+  });
+  document.querySelectorAll('[data-close-booking]').forEach(b => {
+    b.addEventListener('click', closeModal);
+  });
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+
+  /* -------- Input masks -------- */
+  const numEl = document.getElementById('pay-number');
+  numEl.addEventListener('input', () => {
+    const digits = numEl.value.replace(/\D/g, '').slice(0, 19);
+    numEl.value = digits.replace(/(.{4})/g, '$1 ').trim();
+  });
+  const expEl = document.getElementById('pay-exp');
+  expEl.addEventListener('input', () => {
+    const d = expEl.value.replace(/\D/g, '').slice(0, 4);
+    expEl.value = d.length > 2 ? `${d.slice(0,2)} / ${d.slice(2)}` : d;
+  });
+  const cvvEl = document.getElementById('pay-cvv');
+  cvvEl.addEventListener('input', () => {
+    cvvEl.value = cvvEl.value.replace(/\D/g, '').slice(0, 4);
+  });
+
+  /* -------- Payment submit -------- */
+  const payForm = document.getElementById('pay-form');
+  payForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const number = numEl.value.replace(/\s/g, '');
+    const [mm, yy] = expEl.value.split('/').map(s => s && s.trim());
+    const cvv = cvvEl.value;
+    const name = document.getElementById('pay-name').value.trim();
+    const email = document.getElementById('pay-email').value.trim();
+
+    const now = new Date();
+    const yearNow = now.getFullYear() % 100;
+    const monthNow = now.getMonth() + 1;
+    const mmNum = +mm, yyNum = +yy;
+
+    if (!/^\d{12,19}$/.test(number)) return flag('pay-number');
+    if (!(mmNum >= 1 && mmNum <= 12)) return flag('pay-exp');
+    if (!(yyNum > yearNow || (yyNum === yearNow && mmNum >= monthNow))) return flag('pay-exp');
+    if (!/^\d{3,4}$/.test(cvv)) return flag('pay-cvv');
+    if (!name) return flag('pay-name');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return flag('pay-email');
+
+    const origLabel = paySubmit.querySelector('.btn-label').textContent;
+    paySubmit.disabled = true;
+    paySubmit.querySelector('.btn-label').innerHTML = 'Processing payment <span class="spinner"></span>';
+    paySubmit.querySelector('.arrow').style.opacity = '0';
+
+    setTimeout(() => {
+      paySubmit.querySelector('.btn-label').textContent = origLabel;
+      paySubmit.querySelector('.arrow').style.opacity = '1';
+      paySubmit.disabled = false;
+      if (currentFlow === 'package') {
+        finalizePackage();
+      } else {
+        goStep(2);
+        renderCalendar();
+      }
+    }, 1600);
+  });
+  function flag(id) {
+    const el = document.getElementById(id);
+    el.style.borderColor = '#d05a5a';
+    el.focus();
+    setTimeout(() => { el.style.borderColor = ''; }, 2000);
+  }
+
+  function finalizePackage() {
+    const email = document.getElementById('pay-email').value.trim();
+    const ref = 'VLT-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+    document.getElementById('row-when').style.display = 'none';
+    document.getElementById('row-plan').style.display = '';
+    document.getElementById('final-plan').textContent = `${currentPlan} · €${fmtPrice(currentPrice)}`;
+    document.getElementById('final-email').textContent = email || '—';
+    document.getElementById('final-ref').textContent = ref;
+    document.getElementById('confirm-title').innerHTML = 'Your order is <span class="grad">confirmed</span>.';
+    document.getElementById('confirm-sub').textContent = 'A receipt has been sent to your email. Our specialist will reach out within 24 hours to onboard you and schedule any included sessions.';
+    goStep(4);
+  }
+
+  /* -------- Calendar -------- */
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  let viewYear, viewMonth;
+  const todayDate = new Date(); todayDate.setHours(0,0,0,0);
+  const maxDate = new Date(todayDate); maxDate.setMonth(maxDate.getMonth() + 3);
+
+  function renderCalendar() {
+    if (viewYear == null) { viewYear = todayDate.getFullYear(); viewMonth = todayDate.getMonth(); }
+    const first = new Date(viewYear, viewMonth, 1);
+    const last = new Date(viewYear, viewMonth + 1, 0);
+    const startOffset = (first.getDay() + 6) % 7;
+    document.getElementById('cal-month-label').textContent = `${monthNames[viewMonth]} ${viewYear}`;
+
+    const grid = document.getElementById('cal-grid');
+    grid.innerHTML = '';
+    for (let i = 0; i < startOffset; i++) {
+      const d = document.createElement('div');
+      d.className = 'cal-day empty';
+      grid.appendChild(d);
+    }
+    for (let day = 1; day <= last.getDate(); day++) {
+      const d = new Date(viewYear, viewMonth, day);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cal-day';
+      btn.textContent = day;
+      const dow = d.getDay();
+      const past = d < todayDate;
+      const weekend = dow === 0 || dow === 6;
+      const future = d > maxDate;
+      if (past || weekend || future) btn.disabled = true;
+      if (+d === +todayDate) btn.classList.add('today');
+      if (selectedDate && +d === +selectedDate) btn.classList.add('selected');
+      btn.addEventListener('click', () => {
+        selectedDate = d;
+        renderCalendar();
+        setTimeout(() => { goStep(3); renderSlots(); }, 280);
+      });
+      grid.appendChild(btn);
+    }
+
+    document.getElementById('cal-prev').disabled = (viewYear === todayDate.getFullYear() && viewMonth === todayDate.getMonth());
+    document.getElementById('cal-next').disabled = (viewYear === maxDate.getFullYear() && viewMonth === maxDate.getMonth());
+  }
+  document.getElementById('cal-prev').addEventListener('click', () => {
+    viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+    renderCalendar();
+  });
+  document.getElementById('cal-next').addEventListener('click', () => {
+    viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+    renderCalendar();
+  });
+
+  /* -------- Slots -------- */
+  const confirmBtn = document.getElementById('confirm-slot');
+  function renderSlots() {
+    const grid = document.getElementById('slots-grid');
+    grid.innerHTML = '';
+    const times = ['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
+    const seed = selectedDate.getDate() + selectedDate.getMonth() * 31;
+    const taken = new Set([ times[(seed * 3) % times.length], times[(seed * 7 + 2) % times.length] ]);
+
+    const dateStr = selectedDate.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('sel-date-label').textContent = dateStr;
+
+    selectedSlot = null;
+    confirmBtn.disabled = true;
+
+    times.forEach(t => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'slot';
+      b.textContent = t;
+      if (taken.has(t)) b.disabled = true;
+      b.addEventListener('click', () => {
+        grid.querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
+        b.classList.add('selected');
+        selectedSlot = t;
+        confirmBtn.disabled = false;
+      });
+      grid.appendChild(b);
+    });
+  }
+
+  confirmBtn.addEventListener('click', () => {
+    const email = document.getElementById('pay-email').value.trim();
+    const dateStr = selectedDate.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const ref = 'VLT-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+    document.getElementById('row-plan').style.display = 'none';
+    document.getElementById('row-when').style.display = '';
+    document.getElementById('final-when').textContent = `${dateStr} · ${selectedSlot}`;
+    document.getElementById('final-email').textContent = email || '—';
+    document.getElementById('final-ref').textContent = ref;
+    document.getElementById('confirm-title').innerHTML = 'Your slot is <span class="grad">confirmed</span>.';
+    document.getElementById('confirm-sub').textContent = 'A confirmation and a calendar invite have been sent to your email. Our specialist will reach out shortly before the call.';
+    goStep(4);
+  });
+</script>
