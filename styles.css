@@ -1590,3 +1590,245 @@ footer .meta {
   .cal-nav button { min-width: 40px; min-height: 40px; }
   .cal-day { min-height: 40px; }
 }
+
+/* ============================================================================
+   BUTTON FITMENT (mobile)
+   ============================================================================ */
+
+/* Default: buttons stay on one line */
+.btn {
+  white-space: nowrap;
+  text-align: center;
+  justify-content: center;
+}
+.btn .arrow { flex-shrink: 0; }
+
+/* Full-width mobile CTA buttons may wrap so long RO labels still fit cleanly */
+@media (max-width: 480px) {
+  .hero-cta .btn,
+  .cta-row .btn,
+  .btn.btn-wide {
+    white-space: normal;
+    line-height: 1.2;
+    padding: 14px 20px;
+    min-height: 48px;
+    gap: 8px;
+  }
+}
+
+/* Nav: never wrap, children shrink gracefully */
+.nav { flex-wrap: nowrap; }
+.nav > div:last-child {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lang-toggle { flex-shrink: 0; }
+
+@media (max-width: 720px) {
+  .nav {
+    gap: 8px;
+    padding: 8px 10px 8px 16px;
+  }
+  .nav .logo {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 17px;
+    letter-spacing: 0.2em;
+  }
+  .nav-menu-btn { flex-shrink: 0; }
+  .nav-cta {
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 10px 14px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    min-height: 38px;
+  }
+  .nav-cta > span { overflow: hidden; text-overflow: ellipsis; }
+}
+
+@media (max-width: 420px) {
+  .nav { padding-left: 12px; padding-right: 8px; gap: 6px; }
+  .nav .logo { font-size: 15px; letter-spacing: 0.16em; }
+  .nav-cta {
+    padding: 9px 11px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    max-width: 120px;
+  }
+  .lang-toggle { padding: 1px; }
+  .lang-toggle button { padding: 7px 8px; font-size: 10px; letter-spacing: 0.1em; }
+  .nav-menu-btn { width: 36px; height: 36px; }
+}
+
+/* iPhone SE (1st gen) / ultra-narrow */
+@media (max-width: 360px) {
+  .nav { padding-left: 10px; padding-right: 6px; }
+  .nav .logo { font-size: 13px; letter-spacing: 0.12em; }
+  .nav-cta { max-width: 100px; padding: 8px 9px; }
+  .lang-toggle button { padding: 6px 7px; font-size: 9px; }
+  .nav-menu-btn { width: 34px; height: 34px; }
+}
+
+/* Mobile drawer button styling (long RO labels) */
+@media (max-width: 720px) {
+  .nav-links.open a {
+    white-space: normal;
+    line-height: 1.4;
+  }
+}
+
+/* Service card link + related link — nowrap on single line */
+.service-card .link,
+.related-link .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.service-card .link { max-width: 100%; }
+.related-link { min-width: 0; }
+
+/* Ensure hero/CTA button arrows don't get pushed to next line awkwardly */
+@media (max-width: 480px) {
+  .btn .arrow { align-self: center; }
+}
+
+/* ============================================================================
+   CLEARER PRICE TYPOGRAPHY
+   Prices use a solid bright gold with a soft glow instead of the animated
+   gradient — the gradient's dark stops hurt legibility, especially mid-shimmer.
+   ============================================================================ */
+.pack-price .num,
+.service-card .price .num,
+.service-hero .price-row .num,
+.bento-cell .price-xl .num,
+.pay-summary .amount {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: var(--gold-3);
+  -webkit-text-fill-color: var(--gold-3);
+  animation: none;
+  text-shadow:
+    0 0 1px rgba(239, 213, 138, 0.9),
+    0 0 24px rgba(201, 169, 97, 0.28);
+  font-weight: 500;
+}
+
+/* Currency symbols get the same treatment */
+.pack-price .cur,
+.service-card .price .cur,
+.service-hero .price-row .cur,
+.bento-cell .price-xl .cur,
+.pay-summary .amount .cur {
+  color: var(--gold-3);
+  text-shadow: 0 0 1px rgba(239, 213, 138, 0.9);
+  font-weight: 500;
+}
+
+/* Old / crossed price — visible enough that the discount reads clearly */
+.service-card .price .num-old,
+.service-hero .price-row .num-old,
+.bento-cell .price-xl .num-old {
+  color: var(--ink-muted);
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+/* Service-card price layout fixes on small screens */
+@media (max-width: 400px) {
+  .service-card .price { align-items: baseline; }
+  .service-card .price .num-old { font-size: 18px; margin-left: 4px; }
+  .service-card .price .unit { flex-basis: 100%; margin-left: 0; margin-top: 6px; }
+}
+
+/* ============================================================================
+   CARD LEGIBILITY — stronger bg + border, brighter body text inside glass cards
+   ============================================================================ */
+.service-card,
+.feature-card,
+.process-step,
+.promo-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(201, 169, 97, 0.28);
+}
+.service-card.featured {
+  background: linear-gradient(145deg, rgba(201, 169, 97, 0.14), rgba(139, 111, 48, 0.05));
+  border-color: rgba(201, 169, 97, 0.5);
+}
+.included-list li {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(201, 169, 97, 0.24);
+  color: #d8d1bc;
+}
+
+/* Related services (the "Alte servicii" strip) — split name/price for clarity */
+.related-link {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(201, 169, 97, 0.34);
+  padding: 18px 22px;
+  gap: 14px;
+}
+.related-link .info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.related-link .rel-name {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.9;
+}
+.related-link .rel-price {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--gold-3);
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 1px rgba(239, 213, 138, 0.9), 0 0 20px rgba(201, 169, 97, 0.2);
+  white-space: nowrap;
+  font-weight: 500;
+  line-height: 1;
+}
+.related-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--gold-3);
+}
+.related-link:hover .rel-name { opacity: 1; color: var(--gold-3); }
+
+@media (max-width: 480px) {
+  .related-link { padding: 16px 20px; }
+  .related-link .rel-name { font-size: 9px; letter-spacing: 0.22em; }
+  .related-link .rel-price { font-size: 22px; }
+}
+
+/* Brighter body text inside glass cards (was too muted on dark bg) */
+.service-card p,
+.feature-card p,
+.process-step p,
+.promo-item p {
+  color: #b5ad98;
+}
+
+/* Section description a touch brighter too */
+.sec-head p { color: #a8a18d; }
+.service-hero .lead { color: #b5ad98; }
+
+/* Service card headline a hint bolder via subtle glow */
+.service-card h3,
+.feature-card h3,
+.process-step h4 {
+  text-shadow: 0 0 1px rgba(239, 213, 138, 0.25);
+}
