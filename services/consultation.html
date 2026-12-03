@@ -7,6 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Inter:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="../styles.css">
+<script src="../i18n.js"></script>
 </head>
 <body>
 
@@ -21,118 +22,163 @@
     <nav class="nav">
       <a href="../index.html" class="logo">VELT PRIVATE</a>
       <ul class="nav-links">
-        <li><a href="../index.html#services">All services</a></li>
-        <li><a href="standard.html">Packages</a></li>
+        <li><a href="../index.html#services"><span lang="en">All services</span><span lang="ro">Toate serviciile</span></a></li>
+        <li><a href="standard.html"><span lang="en">Packages</span><span lang="ro">Pachete</span></a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
-      <button type="button" class="nav-cta" data-open-booking data-plan="Consultation" data-price="59">Book now</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="lang-toggle" data-lang-toggle>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="ro">RO</button>
+        </div>
+        <button type="button" class="nav-cta" data-open-booking data-plan="Consultation" data-price="59">
+          <span lang="en">Book now</span><span lang="ro">Rezervă acum</span>
+        </button>
+      </div>
     </nav>
   </div>
 
   <section class="service-hero">
     <div class="breadcrumb">
-      <a href="../index.html">Home</a>
+      <a href="../index.html"><span lang="en">Home</span><span lang="ro">Acasă</span></a>
       <span class="sep">›</span>
-      <a href="../index.html#services">Services</a>
+      <a href="../index.html#services"><span lang="en">Services</span><span lang="ro">Servicii</span></a>
       <span class="sep">›</span>
-      <span class="here">Consultation</span>
+      <span class="here"><span lang="en">Consultation</span><span lang="ro">Consultație</span></span>
     </div>
 
-    <div class="tier-chip">IV · Before anything else</div>
-    <h1>Before we promise, <span class="grad">we listen</span>.</h1>
-    <p class="lead">45 minutes with a specialist. We assess the situation of your account, identify the risks, and prepare a concrete action plan — no obligation beyond the call. The fee is credited against any package you choose afterwards.</p>
+    <div class="tier-chip">IV · <span lang="en">Before anything else</span><span lang="ro">Înainte de orice</span></div>
+    <h1>
+      <span lang="en">Before we promise, <span class="grad">we listen</span>.</span>
+      <span lang="ro">Înainte să promitem, <span class="grad">ascultăm</span>.</span>
+    </h1>
+    <p class="lead">
+      <span lang="en">45 minutes with a specialist. We assess the situation of your account, identify the risks, and prepare a concrete action plan — no obligation beyond the call. The fee is credited against any package you choose afterwards.</span>
+      <span lang="ro">45 de minute cu un specialist. Evaluăm situația contului, identificăm riscurile și pregătim un plan concret de acțiune — fără obligație dincolo de apel. Suma se deduce din orice pachet alegi ulterior.</span>
+    </p>
 
     <div class="price-row">
       <span class="cur">€</span>
       <span class="num">59</span>
       <span class="num-old">€299</span>
-      <span class="unit">per session</span>
+      <span class="unit"><span lang="en">per session</span><span lang="ro">pe ședință</span></span>
     </div>
 
     <div class="cta-row">
-      <button type="button" class="btn primary" data-open-booking data-plan="Consultation" data-price="59">Book a slot <span class="arrow">→</span></button>
-      <a href="../index.html#services" class="btn ghost">Browse packages</a>
+      <button type="button" class="btn primary" data-open-booking data-plan="Consultation" data-price="59">
+        <span lang="en">Book a slot</span><span lang="ro">Rezervă un slot</span>
+        <span class="arrow">→</span>
+      </button>
+      <a href="../index.html#services" class="btn ghost">
+        <span lang="en">Browse packages</span><span lang="ro">Vezi pachetele</span>
+      </a>
     </div>
   </section>
 
   <section class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">What happens in 45 minutes</div>
-      <h2>A focused, <span class="grad">useful</span> call.</h2>
-      <p>You walk away with a clear picture of what happened, what can be done, and what it would cost — whether or not you choose to work with us.</p>
+      <div class="sec-tag"><span lang="en">What happens in 45 minutes</span><span lang="ro">Ce se întâmplă în 45 de minute</span></div>
+      <h2>
+        <span lang="en">A focused, <span class="grad">useful</span> call.</span>
+        <span lang="ro">Un apel concentrat și <span class="grad">util</span>.</span>
+      </h2>
+      <p>
+        <span lang="en">You walk away with a clear picture of what happened, what can be done, and what it would cost — whether or not you choose to work with us.</span>
+        <span lang="ro">Pleci cu o imagine clară asupra a ce s-a întâmplat, ce se poate face și cât ar costa — indiferent dacă alegi să lucrezi cu noi sau nu.</span>
+      </p>
     </div>
     <ul class="included-list reveal-stagger">
-      <li>Private 45-minute call with a dedicated specialist (video or voice)</li>
-      <li>Full assessment of the account's current state and history</li>
-      <li>Identification of the exact cause behind any restriction or risk</li>
-      <li>Risk analysis — what could go wrong, and how likely</li>
-      <li>Tailored action plan with realistic timelines</li>
-      <li>Package recommendation, with transparent pricing</li>
-      <li>Written follow-up summary sent to your email within 24 hours</li>
-      <li>Full fee credited against any package you choose afterwards</li>
+      <li><span lang="en">Private 45-minute call with a dedicated specialist (video or voice)</span><span lang="ro">Apel privat de 45 de minute cu un specialist dedicat (video sau voce)</span></li>
+      <li><span lang="en">Full assessment of the account's current state and history</span><span lang="ro">Evaluare completă a stării actuale și istoricului contului</span></li>
+      <li><span lang="en">Identification of the exact cause behind any restriction or risk</span><span lang="ro">Identificarea cauzei exacte din spatele oricărei restricții sau risc</span></li>
+      <li><span lang="en">Risk analysis — what could go wrong, and how likely</span><span lang="ro">Analiza riscului — ce ar putea merge prost și cât de probabil</span></li>
+      <li><span lang="en">Tailored action plan with realistic timelines</span><span lang="ro">Plan de acțiune personalizat cu termene realiste</span></li>
+      <li><span lang="en">Package recommendation, with transparent pricing</span><span lang="ro">Recomandare de pachet, cu prețuri transparente</span></li>
+      <li><span lang="en">Written follow-up summary sent to your email within 24 hours</span><span lang="ro">Rezumat scris de urmărire trimis pe email în 24 de ore</span></li>
+      <li><span lang="en">Full fee credited against any package you choose afterwards</span><span lang="ro">Tariful integral se deduce din orice pachet alegi ulterior</span></li>
     </ul>
   </section>
 
   <section class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">Booking process</div>
-      <h2>Simple, <span class="grad">no back and forth</span>.</h2>
+      <div class="sec-tag"><span lang="en">Booking process</span><span lang="ro">Procesul de rezervare</span></div>
+      <h2>
+        <span lang="en">Simple, <span class="grad">no back and forth</span>.</span>
+        <span lang="ro">Simplu, <span class="grad">fără dus-întors</span>.</span>
+      </h2>
     </div>
     <div class="process reveal-stagger">
       <div class="process-step">
         <span class="num">01</span>
-        <h4>Pay the deposit</h4>
-        <p>The €59 fee confirms the booking. Credited against any package you buy afterwards.</p>
+        <h4><span lang="en">Pay the deposit</span><span lang="ro">Plătești avansul</span></h4>
+        <p><span lang="en">The €59 fee confirms the booking. Credited against any package you buy afterwards.</span><span lang="ro">Taxa de €59 confirmă rezervarea. Se deduce din orice pachet pe care îl cumperi ulterior.</span></p>
       </div>
       <div class="process-step">
         <span class="num">02</span>
-        <h4>Pick a day</h4>
-        <p>Choose a date, Monday to Friday. Weekends are reserved for existing clients on protection plans.</p>
+        <h4><span lang="en">Pick a day</span><span lang="ro">Alegi o zi</span></h4>
+        <p><span lang="en">Choose a date, Monday to Friday. Weekends are reserved for existing clients on protection plans.</span><span lang="ro">Alege o dată, luni-vineri. Weekend-urile sunt rezervate clienților existenți cu planuri de protecție.</span></p>
       </div>
       <div class="process-step">
         <span class="num">03</span>
-        <h4>Pick a slot</h4>
-        <p>Select a 45-minute slot that suits you. All times are Europe / Bucharest.</p>
+        <h4><span lang="en">Pick a slot</span><span lang="ro">Alegi un slot</span></h4>
+        <p><span lang="en">Select a 45-minute slot that suits you. All times are Europe / Bucharest.</span><span lang="ro">Alege un slot de 45 de minute care ți se potrivește. Toate orele sunt Europa / București.</span></p>
       </div>
       <div class="process-step">
         <span class="num">04</span>
-        <h4>Get the plan</h4>
-        <p>After the call, you receive a written summary and a clear recommendation within 24 hours.</p>
+        <h4><span lang="en">Get the plan</span><span lang="ro">Primești planul</span></h4>
+        <p><span lang="en">After the call, you receive a written summary and a clear recommendation within 24 hours.</span><span lang="ro">După apel, primești un rezumat scris și o recomandare clară în 24 de ore.</span></p>
       </div>
     </div>
   </section>
 
   <section class="reveal">
     <div class="cta-band">
-      <h2><span class="grad">Limited</span> introductory price.</h2>
-      <p>The standard consultation fee is €299. We are running a limited introductory price of €59, fully credited if you continue with any package. No obligation — the call is useful whether or not you proceed.</p>
+      <h2>
+        <span lang="en"><span class="grad">Limited</span> introductory price.</span>
+        <span lang="ro">Preț introductiv <span class="grad">limitat</span>.</span>
+      </h2>
+      <p>
+        <span lang="en">The standard consultation fee is €299. We are running a limited introductory price of €59, fully credited if you continue with any package. No obligation — the call is useful whether or not you proceed.</span>
+        <span lang="ro">Taxa standard de consultație este €299. Rulăm un preț introductiv limitat de €59, dedus integral dacă continui cu orice pachet. Fără obligație — apelul este util indiferent dacă continui sau nu.</span>
+      </p>
       <div class="cta-row">
-        <button type="button" class="btn primary" data-open-booking data-plan="Consultation" data-price="59">Book a slot <span class="arrow">→</span></button>
-        <a href="../index.html#contact" class="btn ghost">Ask a question</a>
+        <button type="button" class="btn primary" data-open-booking data-plan="Consultation" data-price="59">
+          <span lang="en">Book a slot</span><span lang="ro">Rezervă un slot</span>
+          <span class="arrow">→</span>
+        </button>
+        <a href="../index.html#contact" class="btn ghost">
+          <span lang="en">Ask a question</span><span lang="ro">Pune o întrebare</span>
+        </a>
       </div>
     </div>
   </section>
 
   <section class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">Related</div>
-      <h2>Other <span class="grad">services</span></h2>
+      <div class="sec-tag"><span lang="en">Related</span><span lang="ro">Conexe</span></div>
+      <h2><span lang="en">Other <span class="grad">services</span></span><span lang="ro">Alte <span class="grad">servicii</span></span></h2>
     </div>
     <div class="related-services">
       <a class="related-link" href="standard.html"><span class="name">Standard · €1 799</span><span class="arrow">→</span></a>
       <a class="related-link" href="advanced.html"><span class="name">Advanced · €2 899</span><span class="arrow">→</span></a>
       <a class="related-link" href="exclusive.html"><span class="name">Exclusive · €4 450</span><span class="arrow">→</span></a>
-      <a class="related-link" href="monthly-protection.html"><span class="name">Monthly Protection · €299</span><span class="arrow">→</span></a>
+      <a class="related-link" href="monthly-protection.html"><span class="name"><span lang="en">Monthly Protection</span><span lang="ro">Protecție lunară</span> · €299</span><span class="arrow">→</span></a>
     </div>
   </section>
 
   <section id="contact" class="reveal">
     <div class="contact-glass">
-      <h2>A single <span class="grad">point of contact</span>.<br>Reply within 24 hours.</h2>
-      <p class="lead">Direct access to the team through our official channels. No agents, no intermediaries, no communication through third parties.</p>
+      <h2>
+        <span lang="en">A single <span class="grad">point of contact</span>.<br>Reply within 24 hours.</span>
+        <span lang="ro">Un singur <span class="grad">punct de contact</span>.<br>Răspuns în 24 de ore.</span>
+      </h2>
+      <p class="lead">
+        <span lang="en">Direct access to the team through our official channels. No agents, no intermediaries, no communication through third parties.</span>
+        <span lang="ro">Acces direct la echipă prin canalele noastre oficiale. Fără agenți, fără intermediari, fără comunicare prin terți.</span>
+      </p>
       <div class="contact-cards">
         <a class="contact-card" href="mailto:velt_exclusive@yahoo.com">
-          <div class="lbl">Private email</div>
+          <div class="lbl"><span lang="en">Private email</span><span lang="ro">Email privat</span></div>
           <div class="val">velt_exclusive<br>@yahoo.com</div>
         </a>
         <a class="contact-card" href="https://www.instagram.com/velt_private" target="_blank" rel="noopener">
@@ -145,7 +191,10 @@
 
   <footer>
     <div class="logo-s">VELT PRIVATE</div>
-    <div class="meta">© 2026 · Discretion guaranteed · All rights reserved</div>
+    <div class="meta">
+      <span lang="en">© 2026 · Discretion guaranteed · All rights reserved</span>
+      <span lang="ro">© 2026 · Discreție garantată · Toate drepturile rezervate</span>
+    </div>
   </footer>
 </div>
 

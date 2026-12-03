@@ -7,6 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Inter:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="../styles.css">
+<script src="../i18n.js"></script>
 </head>
 <body>
 
@@ -21,116 +22,161 @@
     <nav class="nav">
       <a href="../index.html" class="logo">VELT PRIVATE</a>
       <ul class="nav-links">
-        <li><a href="../index.html#services">All services</a></li>
-        <li><a href="consultation.html">Consultation</a></li>
+        <li><a href="../index.html#services"><span lang="en">All services</span><span lang="ro">Toate serviciile</span></a></li>
+        <li><a href="consultation.html"><span lang="en">Consultation</span><span lang="ro">Consultație</span></a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
-      <button type="button" class="nav-cta" data-open-booking data-plan="Advanced" data-price="2899" data-flow="package">Buy Advanced</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="lang-toggle" data-lang-toggle>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="ro">RO</button>
+        </div>
+        <button type="button" class="nav-cta" data-open-booking data-plan="Advanced" data-price="2899" data-flow="package">
+          <span lang="en">Buy Advanced</span><span lang="ro">Cumpără Advanced</span>
+        </button>
+      </div>
     </nav>
   </div>
 
   <section class="service-hero">
     <div class="breadcrumb">
-      <a href="../index.html">Home</a>
+      <a href="../index.html"><span lang="en">Home</span><span lang="ro">Acasă</span></a>
       <span class="sep">›</span>
-      <a href="../index.html#services">Services</a>
+      <a href="../index.html#services"><span lang="en">Services</span><span lang="ro">Servicii</span></a>
       <span class="sep">›</span>
       <span class="here">Advanced</span>
     </div>
 
-    <div class="tier-chip">II · Recovery &amp; Security</div>
-    <h1><span class="grad">Advanced</span> intervention.</h1>
-    <p class="lead">Priority case handling, direct platform negotiation and legal documentation prepared on your behalf. Our most popular package — chosen by clients who want the shortest reasonable path to reactivation.</p>
+    <div class="tier-chip">II · <span lang="en">Recovery &amp; Security</span><span lang="ro">Recuperare &amp; Securitate</span></div>
+    <h1>
+      <span lang="en"><span class="grad">Advanced</span> intervention.</span>
+      <span lang="ro">Intervenție <span class="grad">Advanced</span>.</span>
+    </h1>
+    <p class="lead">
+      <span lang="en">Priority case handling, direct platform negotiation and legal documentation prepared on your behalf. Our most popular package — chosen by clients who want the shortest reasonable path to reactivation.</span>
+      <span lang="ro">Gestionare prioritară a cazului, negociere directă cu platforma și documentație legală pregătită în numele tău. Cel mai popular pachet — ales de clienții care doresc cea mai scurtă cale rezonabilă spre reactivare.</span>
+    </p>
 
     <div class="price-row">
       <span class="cur">€</span>
       <span class="num">2 899</span>
-      <span class="unit">one-time fee</span>
+      <span class="unit"><span lang="en">one-time fee</span><span lang="ro">tarif unic</span></span>
     </div>
 
     <div class="cta-row">
-      <button type="button" class="btn primary" data-open-booking data-plan="Advanced" data-price="2899" data-flow="package">Buy Advanced <span class="arrow">→</span></button>
-      <a href="../index.html#services" class="btn ghost">Compare packages</a>
+      <button type="button" class="btn primary" data-open-booking data-plan="Advanced" data-price="2899" data-flow="package">
+        <span lang="en">Buy Advanced</span><span lang="ro">Cumpără Advanced</span>
+        <span class="arrow">→</span>
+      </button>
+      <a href="../index.html#services" class="btn ghost">
+        <span lang="en">Compare packages</span><span lang="ro">Compară pachetele</span>
+      </a>
     </div>
   </section>
 
   <section class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">What's included</div>
-      <h2>Everything in Standard, <span class="grad">and more</span>.</h2>
-      <p>The Advanced package adds priority handling, a direct phone consultation and legal-grade documentation to the baseline recovery service.</p>
+      <div class="sec-tag"><span lang="en">What's included</span><span lang="ro">Ce include</span></div>
+      <h2>
+        <span lang="en">Everything in Standard, <span class="grad">and more</span>.</span>
+        <span lang="ro">Tot ce include Standard, <span class="grad">și mai mult</span>.</span>
+      </h2>
+      <p>
+        <span lang="en">The Advanced package adds priority handling, a direct phone consultation and legal-grade documentation to the baseline recovery service.</span>
+        <span lang="ro">Pachetul Advanced adaugă gestionare prioritară, o consultanță telefonică directă și documentație de calitate legală la serviciul de bază de recuperare.</span>
+      </p>
     </div>
     <ul class="included-list reveal-stagger">
-      <li>Everything in the Standard package</li>
-      <li>Advanced negotiation with the platform through escalated channels</li>
-      <li>Legal documentation prepared and attached to every submission</li>
-      <li>Direct phone consultation with your specialist — not just email</li>
-      <li>Priority case resolution — your file goes to the top of the queue</li>
-      <li>Security audit of linked email, sessions and connected apps</li>
-      <li>15 days of post-recovery support to catch any secondary issues</li>
+      <li><span lang="en">Everything in the Standard package</span><span lang="ro">Tot ce include pachetul Standard</span></li>
+      <li><span lang="en">Advanced negotiation with the platform through escalated channels</span><span lang="ro">Negociere avansată cu platforma prin canale escaladate</span></li>
+      <li><span lang="en">Legal documentation prepared and attached to every submission</span><span lang="ro">Documentație legală pregătită și atașată la fiecare cerere</span></li>
+      <li><span lang="en">Direct phone consultation with your specialist — not just email</span><span lang="ro">Consultanță telefonică directă cu specialistul tău — nu doar email</span></li>
+      <li><span lang="en">Priority case resolution — your file goes to the top of the queue</span><span lang="ro">Rezolvare prioritară a cazului — dosarul tău ajunge în fruntea cozii</span></li>
+      <li><span lang="en">Security audit of linked email, sessions and connected apps</span><span lang="ro">Audit de securitate al emailului asociat, sesiunilor și aplicațiilor conectate</span></li>
+      <li><span lang="en">15 days of post-recovery support to catch any secondary issues</span><span lang="ro">15 zile de suport post-recuperare pentru a prinde orice probleme secundare</span></li>
     </ul>
   </section>
 
   <section class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">How it works</div>
-      <h2>Priority <span class="grad">process</span>.</h2>
+      <div class="sec-tag"><span lang="en">How it works</span><span lang="ro">Cum funcționează</span></div>
+      <h2>
+        <span lang="en">Priority <span class="grad">process</span>.</span>
+        <span lang="ro">Proces <span class="grad">prioritar</span>.</span>
+      </h2>
     </div>
     <div class="process reveal-stagger">
       <div class="process-step">
         <span class="num">01</span>
-        <h4>Priority intake</h4>
-        <p>Your case is picked up within hours, not days. We start with a 1:1 call to understand the full context.</p>
+        <h4><span lang="en">Priority intake</span><span lang="ro">Intake prioritar</span></h4>
+        <p><span lang="en">Your case is picked up within hours, not days. We start with a 1:1 call to understand the full context.</span><span lang="ro">Cazul tău este preluat în ore, nu zile. Începem cu un apel 1:1 pentru a înțelege contextul complet.</span></p>
       </div>
       <div class="process-step">
         <span class="num">02</span>
-        <h4>Documentation</h4>
-        <p>Legal-grade documents are prepared — identity proof, ownership, case history — all attached to each submission.</p>
+        <h4><span lang="en">Documentation</span><span lang="ro">Documentație</span></h4>
+        <p><span lang="en">Legal-grade documents are prepared — identity proof, ownership, case history — all attached to each submission.</span><span lang="ro">Documente de calitate legală sunt pregătite — dovada identității, proprietatea, istoricul cazului — toate atașate la fiecare cerere.</span></p>
       </div>
       <div class="process-step">
         <span class="num">03</span>
-        <h4>Negotiation</h4>
-        <p>Submissions go through escalated channels. If the first attempt is declined, we escalate — methodically.</p>
+        <h4><span lang="en">Negotiation</span><span lang="ro">Negociere</span></h4>
+        <p><span lang="en">Submissions go through escalated channels. If the first attempt is declined, we escalate — methodically.</span><span lang="ro">Cererile trec prin canale escaladate. Dacă prima încercare este refuzată, escaladăm — metodic.</span></p>
       </div>
       <div class="process-step">
         <span class="num">04</span>
-        <h4>Hardening</h4>
-        <p>Post-reactivation, we audit linked email, sessions, connected apps and 2FA to prevent a repeat.</p>
+        <h4><span lang="en">Hardening</span><span lang="ro">Securizare</span></h4>
+        <p><span lang="en">Post-reactivation, we audit linked email, sessions, connected apps and 2FA to prevent a repeat.</span><span lang="ro">Post-reactivare, auditez emailul asociat, sesiunile, aplicațiile conectate și 2FA pentru a preveni o repetare.</span></p>
       </div>
     </div>
   </section>
 
   <section class="reveal">
     <div class="cta-band">
-      <h2>Fast, <span class="grad">methodical</span>, documented.</h2>
-      <p>The Advanced fee is one-time. If you want a short discovery call first, book a €59 consultation — the amount is credited against the package if you proceed.</p>
+      <h2>
+        <span lang="en">Fast, <span class="grad">methodical</span>, documented.</span>
+        <span lang="ro">Rapid, <span class="grad">metodic</span>, documentat.</span>
+      </h2>
+      <p>
+        <span lang="en">The Advanced fee is one-time. If you want a short discovery call first, book a €59 consultation — the amount is credited against the package if you proceed.</span>
+        <span lang="ro">Tariful Advanced este unic. Dacă vrei un scurt apel de descoperire întâi, rezervă o consultație de €59 — suma se deduce din pachet dacă continui.</span>
+      </p>
       <div class="cta-row">
-        <button type="button" class="btn primary" data-open-booking data-plan="Advanced" data-price="2899" data-flow="package">Buy Advanced <span class="arrow">→</span></button>
-        <button type="button" class="btn ghost" data-open-booking>Talk first (€59)</button>
+        <button type="button" class="btn primary" data-open-booking data-plan="Advanced" data-price="2899" data-flow="package">
+          <span lang="en">Buy Advanced</span><span lang="ro">Cumpără Advanced</span>
+          <span class="arrow">→</span>
+        </button>
+        <button type="button" class="btn ghost" data-open-booking>
+          <span lang="en">Talk first (€59)</span><span lang="ro">Hai să vorbim întâi (€59)</span>
+        </button>
       </div>
     </div>
   </section>
 
   <section class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">Related</div>
-      <h2>Other <span class="grad">services</span></h2>
+      <div class="sec-tag"><span lang="en">Related</span><span lang="ro">Conexe</span></div>
+      <h2><span lang="en">Other <span class="grad">services</span></span><span lang="ro">Alte <span class="grad">servicii</span></span></h2>
     </div>
     <div class="related-services">
       <a class="related-link" href="standard.html"><span class="name">Standard · €1 799</span><span class="arrow">→</span></a>
       <a class="related-link" href="exclusive.html"><span class="name">Exclusive · €4 450</span><span class="arrow">→</span></a>
-      <a class="related-link" href="consultation.html"><span class="name">Consultation · €59</span><span class="arrow">→</span></a>
-      <a class="related-link" href="monthly-protection.html"><span class="name">Monthly Protection · €299</span><span class="arrow">→</span></a>
+      <a class="related-link" href="consultation.html"><span class="name"><span lang="en">Consultation</span><span lang="ro">Consultație</span> · €59</span><span class="arrow">→</span></a>
+      <a class="related-link" href="monthly-protection.html"><span class="name"><span lang="en">Monthly Protection</span><span lang="ro">Protecție lunară</span> · €299</span><span class="arrow">→</span></a>
     </div>
   </section>
 
   <section id="contact" class="reveal">
     <div class="contact-glass">
-      <h2>A single <span class="grad">point of contact</span>.<br>Reply within 24 hours.</h2>
-      <p class="lead">Direct access to the team through our official channels. No agents, no intermediaries, no communication through third parties.</p>
+      <h2>
+        <span lang="en">A single <span class="grad">point of contact</span>.<br>Reply within 24 hours.</span>
+        <span lang="ro">Un singur <span class="grad">punct de contact</span>.<br>Răspuns în 24 de ore.</span>
+      </h2>
+      <p class="lead">
+        <span lang="en">Direct access to the team through our official channels. No agents, no intermediaries, no communication through third parties.</span>
+        <span lang="ro">Acces direct la echipă prin canalele noastre oficiale. Fără agenți, fără intermediari, fără comunicare prin terți.</span>
+      </p>
       <div class="contact-cards">
         <a class="contact-card" href="mailto:velt_exclusive@yahoo.com">
-          <div class="lbl">Private email</div>
+          <div class="lbl"><span lang="en">Private email</span><span lang="ro">Email privat</span></div>
           <div class="val">velt_exclusive<br>@yahoo.com</div>
         </a>
         <a class="contact-card" href="https://www.instagram.com/velt_private" target="_blank" rel="noopener">
@@ -143,7 +189,10 @@
 
   <footer>
     <div class="logo-s">VELT PRIVATE</div>
-    <div class="meta">© 2026 · Discretion guaranteed · All rights reserved</div>
+    <div class="meta">
+      <span lang="en">© 2026 · Discretion guaranteed · All rights reserved</span>
+      <span lang="ro">© 2026 · Discreție garantată · Toate drepturile rezervate</span>
+    </div>
   </footer>
 </div>
 

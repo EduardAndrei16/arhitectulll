@@ -1,5 +1,5 @@
 /* ============================================================================
-   Velt Noir — scroll reveals, stat counters, booking modal
+   Velt Noir — scroll reveals, stat counters, booking modal (i18n-aware)
    ============================================================================ */
 
 /* -------- Scroll reveals -------- */
@@ -39,7 +39,53 @@
   counters.forEach(c => counterObs.observe(c));
 })();
 
-/* -------- Booking modal HTML (injected) -------- */
+/* -------- i18n table for modal -------- */
+const T = {
+  en: {
+    stepPay1of3: 'Step 1 of 3 · Secure payment',
+    stepPay1of2: 'Step 1 of 2 · Secure payment',
+    titleFee: p => `A <span class="grad">€${p}</span> fee secures your slot.`,
+    titleConfirmOrder: plan => `Confirm your <span class="grad">${plan}</span> order.`,
+    subFee: 'The consultation fee is required to confirm the booking. It is fully credited against any package you choose afterwards. Choose a date and time in the next step.',
+    subOrder: plan => `Secure payment for the ${plan} package. Your specialist will reach out within 24 hours to onboard you and coordinate any included sessions.`,
+    labelConsult: 'Consultation · 45 minutes',
+    labelPackage: plan => `${plan} package`,
+    labelDeposit: plan => `${plan} · deposit · 45 minutes`,
+    btnPayContinue: p => `Pay €${p} & continue`,
+    btnPayConfirmOrder: p => `Pay €${p} & confirm order`,
+    btnProcessing: 'Processing payment',
+    successTitleSlot: 'Your slot is <span class="grad">confirmed</span>.',
+    successTitleOrder: 'Your order is <span class="grad">confirmed</span>.',
+    successSubSlot: 'A confirmation and a calendar invite have been sent to your email. Our specialist will reach out shortly before the call.',
+    successSubOrder: 'A receipt has been sent to your email. Our specialist will reach out within 24 hours to onboard you and schedule any included sessions.',
+    months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+    locale: 'en-GB'
+  },
+  ro: {
+    stepPay1of3: 'Pasul 1 din 3 · Plată securizată',
+    stepPay1of2: 'Pasul 1 din 2 · Plată securizată',
+    titleFee: p => `O taxă de <span class="grad">€${p}</span> îți rezervă slotul.`,
+    titleConfirmOrder: plan => `Confirmă comanda <span class="grad">${plan}</span>.`,
+    subFee: 'Taxa de consultație este necesară pentru confirmarea programării. Suma se scade integral din orice pachet alegi ulterior. Alege data și ora la pasul următor.',
+    subOrder: plan => `Plată securizată pentru pachetul ${plan}. Specialistul tău te va contacta în 24 de ore pentru onboarding și coordonarea sesiunilor incluse.`,
+    labelConsult: 'Consultație · 45 de minute',
+    labelPackage: plan => `Pachet ${plan}`,
+    labelDeposit: plan => `${plan} · avans · 45 de minute`,
+    btnPayContinue: p => `Plătește €${p} și continuă`,
+    btnPayConfirmOrder: p => `Plătește €${p} și confirmă comanda`,
+    btnProcessing: 'Se procesează plata',
+    successTitleSlot: 'Slotul tău este <span class="grad">confirmat</span>.',
+    successTitleOrder: 'Comanda ta este <span class="grad">confirmată</span>.',
+    successSubSlot: 'O confirmare și o invitație în calendar au fost trimise pe emailul tău. Specialistul nostru te va contacta cu puțin timp înainte de apel.',
+    successSubOrder: 'O chitanță a fost trimisă pe emailul tău. Specialistul nostru te va contacta în 24 de ore pentru onboarding și programarea sesiunilor incluse.',
+    months: ['Ianuarie','Februarie','Martie','Aprilie','Mai','Iunie','Iulie','August','Septembrie','Octombrie','Noiembrie','Decembrie'],
+    locale: 'ro-RO'
+  }
+};
+function veltLang() { return (window.VeltLang && window.VeltLang.get()) || document.documentElement.lang || 'en'; }
+function tr() { return T[veltLang()] || T.en; }
+
+/* -------- Booking modal HTML (dual-language, injected) -------- */
 const BOOKING_MODAL_HTML = `
 <div class="modal-backdrop" id="booking-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="booking-title">
   <div class="modal">
@@ -56,7 +102,7 @@ const BOOKING_MODAL_HTML = `
       <div class="modal-step active" data-step="1">
         <div class="modal-eyebrow" id="pay-eyebrow">Step 1 of 3 · Secure payment</div>
         <h3 class="modal-title" id="booking-title">A <span class="grad">€59</span> fee secures your slot.</h3>
-        <p class="modal-sub" id="pay-sub">The consultation fee is required to confirm the booking. It is fully credited against any package you choose afterwards. Choose a date and time in the next step.</p>
+        <p class="modal-sub" id="pay-sub"></p>
 
         <div class="pay-summary">
           <div>
@@ -74,16 +120,23 @@ const BOOKING_MODAL_HTML = `
 
         <form id="pay-form" novalidate>
           <div class="form-row">
-            <label class="form-label" for="pay-name">Cardholder name</label>
-            <input class="form-input" type="text" id="pay-name" placeholder="FIRST LAST" autocomplete="cc-name" required>
+            <label class="form-label" for="pay-name">
+              <span lang="en">Cardholder name</span><span lang="ro">Nume deținător card</span>
+            </label>
+            <input class="form-input" type="text" id="pay-name" autocomplete="cc-name" required
+              data-ph-en="FIRST LAST" data-ph-ro="NUME PRENUME">
           </div>
           <div class="form-row">
-            <label class="form-label" for="pay-number">Card number</label>
+            <label class="form-label" for="pay-number">
+              <span lang="en">Card number</span><span lang="ro">Număr card</span>
+            </label>
             <input class="form-input" type="text" id="pay-number" placeholder="4242 4242 4242 4242" inputmode="numeric" autocomplete="cc-number" required>
           </div>
           <div class="form-row row-split">
             <div>
-              <label class="form-label" for="pay-exp">Expiry</label>
+              <label class="form-label" for="pay-exp">
+                <span lang="en">Expiry</span><span lang="ro">Expirare</span>
+              </label>
               <input class="form-input" type="text" id="pay-exp" placeholder="MM / YY" inputmode="numeric" autocomplete="cc-exp" required>
             </div>
             <div>
@@ -92,11 +145,16 @@ const BOOKING_MODAL_HTML = `
             </div>
           </div>
           <div class="form-row">
-            <label class="form-label" for="pay-email">Email for confirmation</label>
+            <label class="form-label" for="pay-email">
+              <span lang="en">Email for confirmation</span><span lang="ro">Email pentru confirmare</span>
+            </label>
             <input class="form-input" type="email" id="pay-email" placeholder="you@domain.com" autocomplete="email" required>
           </div>
 
-          <p class="pay-notice">Demonstration flow. No real charge is made — this environment does not process real payments. Any 16-digit number with a future expiry and a 3-digit CVV will be accepted.</p>
+          <p class="pay-notice">
+            <span lang="en">Demonstration flow. No real charge is made — this environment does not process real payments. Any 16-digit number with a future expiry and a 3-digit CVV will be accepted.</span>
+            <span lang="ro">Flux demonstrativ. Nu se face nicio plată reală — acest mediu nu procesează plăți. Orice număr de 16 cifre cu expirare în viitor și un CVV de 3 cifre va fi acceptat.</span>
+          </p>
 
           <button type="submit" class="btn primary btn-wide" id="pay-submit">
             <span class="btn-label">Pay €59 &amp; continue</span>
@@ -106,9 +164,18 @@ const BOOKING_MODAL_HTML = `
       </div>
 
       <div class="modal-step" data-step="2">
-        <div class="modal-eyebrow">Step 2 of 3 · Choose a date</div>
-        <h3 class="modal-title">Pick a day that <span class="grad">suits you</span>.</h3>
-        <p class="modal-sub">Bookings are available Monday to Friday. Our specialist will reach out via email before the session.</p>
+        <div class="modal-eyebrow">
+          <span lang="en">Step 2 of 3 · Choose a date</span>
+          <span lang="ro">Pasul 2 din 3 · Alege o dată</span>
+        </div>
+        <h3 class="modal-title">
+          <span lang="en">Pick a day that <span class="grad">suits you</span>.</span>
+          <span lang="ro">Alege o zi care <span class="grad">ți se potrivește</span>.</span>
+        </h3>
+        <p class="modal-sub">
+          <span lang="en">Bookings are available Monday to Friday. Our specialist will reach out via email before the session.</span>
+          <span lang="ro">Programările sunt disponibile de luni până vineri. Specialistul nostru te va contacta pe email înainte de sesiune.</span>
+        </p>
 
         <div class="cal">
           <div class="cal-head">
@@ -119,26 +186,46 @@ const BOOKING_MODAL_HTML = `
             </div>
           </div>
           <div class="cal-weekdays">
-            <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+            <div><span lang="en">Mon</span><span lang="ro">Lun</span></div>
+            <div><span lang="en">Tue</span><span lang="ro">Mar</span></div>
+            <div><span lang="en">Wed</span><span lang="ro">Mie</span></div>
+            <div><span lang="en">Thu</span><span lang="ro">Joi</span></div>
+            <div><span lang="en">Fri</span><span lang="ro">Vin</span></div>
+            <div><span lang="en">Sat</span><span lang="ro">Sâm</span></div>
+            <div><span lang="en">Sun</span><span lang="ro">Dum</span></div>
           </div>
           <div class="cal-grid" id="cal-grid"></div>
         </div>
       </div>
 
       <div class="modal-step" data-step="3">
-        <div class="modal-eyebrow">Step 3 of 3 · Choose a time</div>
-        <h3 class="modal-title">An <span class="grad">available</span> slot.</h3>
-        <p class="modal-sub">Each session lasts 45 minutes. All times are Europe / Bucharest.</p>
+        <div class="modal-eyebrow">
+          <span lang="en">Step 3 of 3 · Choose a time</span>
+          <span lang="ro">Pasul 3 din 3 · Alege o oră</span>
+        </div>
+        <h3 class="modal-title">
+          <span lang="en">An <span class="grad">available</span> slot.</span>
+          <span lang="ro">Un slot <span class="grad">disponibil</span>.</span>
+        </h3>
+        <p class="modal-sub">
+          <span lang="en">Each session lasts 45 minutes. All times are Europe / Bucharest.</span>
+          <span lang="ro">Fiecare sesiune durează 45 de minute. Toate orele sunt Europa / București.</span>
+        </p>
 
         <div class="pick-summary">
-          <div class="k">Selected date</div>
+          <div class="k">
+            <span lang="en">Selected date</span><span lang="ro">Data aleasă</span>
+          </div>
           <div class="v" id="sel-date-label">—</div>
         </div>
 
         <div class="slots" id="slots-grid"></div>
 
         <button type="button" class="btn primary btn-wide" id="confirm-slot" disabled>
-          <span class="btn-label">Confirm booking</span>
+          <span class="btn-label">
+            <span lang="en">Confirm booking</span>
+            <span lang="ro">Confirmă programarea</span>
+          </span>
           <span class="arrow">→</span>
         </button>
       </div>
@@ -147,15 +234,19 @@ const BOOKING_MODAL_HTML = `
         <div class="success-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg>
         </div>
-        <h3 class="modal-title" id="confirm-title" style="text-align:center;">Your slot is <span class="grad">confirmed</span>.</h3>
-        <p class="modal-sub" id="confirm-sub" style="text-align:center; margin-left:auto; margin-right:auto;">A confirmation and a calendar invite have been sent to your email. Our specialist will reach out shortly before the call.</p>
+        <h3 class="modal-title" id="confirm-title" style="text-align:center;"></h3>
+        <p class="modal-sub" id="confirm-sub" style="text-align:center; margin-left:auto; margin-right:auto;"></p>
 
         <div class="success-detail" id="row-plan" style="display:none;">
-          <span class="k">Package</span>
+          <span class="k">
+            <span lang="en">Package</span><span lang="ro">Pachet</span>
+          </span>
           <span class="v" id="final-plan">—</span>
         </div>
         <div class="success-detail" id="row-when">
-          <span class="k">Date &amp; time</span>
+          <span class="k">
+            <span lang="en">Date &amp; time</span><span lang="ro">Dată și oră</span>
+          </span>
           <span class="v" id="final-when">—</span>
         </div>
         <div class="success-detail">
@@ -163,12 +254,16 @@ const BOOKING_MODAL_HTML = `
           <span class="v" id="final-email">—</span>
         </div>
         <div class="success-detail">
-          <span class="k">Reference</span>
+          <span class="k">
+            <span lang="en">Reference</span><span lang="ro">Referință</span>
+          </span>
           <span class="v" id="final-ref">—</span>
         </div>
 
         <button type="button" class="btn primary btn-wide" data-close-booking style="margin-top:14px;">
-          <span class="btn-label">Close</span>
+          <span class="btn-label">
+            <span lang="en">Close</span><span lang="ro">Închide</span>
+          </span>
         </button>
       </div>
 
@@ -176,9 +271,8 @@ const BOOKING_MODAL_HTML = `
   </div>
 </div>`;
 
-/* -------- Booking modal -------- */
+/* -------- Booking modal logic -------- */
 (function () {
-  // Inject modal if it isn't already on the page
   if (!document.getElementById('booking-modal')) {
     const host = document.createElement('div');
     host.innerHTML = BOOKING_MODAL_HTML.trim();
@@ -201,31 +295,43 @@ const BOOKING_MODAL_HTML = `
 
   function fmtPrice(p) { return p.toLocaleString('en-US').replace(/,/g, ' '); }
 
-  function openModal(trigger) {
-    const data = trigger ? trigger.dataset : {};
-    const plan = data.plan || 'Consultation';
-    const price = +(data.price) || 59;
-    const flow = data.flow === 'package' ? 'package' : 'consultation';
-    currentFlow = flow;
-    currentPlan = plan;
-    currentPrice = price;
-    const priceStr = fmtPrice(price);
-    const isPkg = flow === 'package';
+  function applyPlaceholders() {
+    const lg = veltLang();
+    document.querySelectorAll('[data-ph-' + lg + ']').forEach(el => {
+      const attr = 'ph' + lg.charAt(0).toUpperCase() + lg.slice(1);
+      el.placeholder = el.dataset[attr];
+    });
+  }
+  applyPlaceholders();
 
+  function renderStep1() {
+    const t = tr();
+    const priceStr = fmtPrice(currentPrice);
+    const isPkg = currentFlow === 'package';
     if (isPkg) {
-      document.getElementById('plan-label').textContent = `${plan} package`;
-      document.getElementById('booking-title').innerHTML = `Confirm your <span class="grad">${plan}</span> order.`;
-      document.getElementById('pay-sub').textContent = `Secure payment for the ${plan} package. Your specialist will reach out within 24 hours to onboard you and coordinate any included sessions.`;
-      document.getElementById('pay-eyebrow').textContent = 'Step 1 of 2 · Secure payment';
-      paySubmit.querySelector('.btn-label').textContent = `Pay €${priceStr} & confirm order`;
+      document.getElementById('plan-label').textContent = t.labelPackage(currentPlan);
+      document.getElementById('booking-title').innerHTML = t.titleConfirmOrder(currentPlan);
+      document.getElementById('pay-sub').textContent = t.subOrder(currentPlan);
+      document.getElementById('pay-eyebrow').textContent = t.stepPay1of2;
+      paySubmit.querySelector('.btn-label').textContent = t.btnPayConfirmOrder(priceStr);
     } else {
-      document.getElementById('plan-label').textContent = plan === 'Consultation' ? 'Consultation · 45 minutes' : `${plan} · deposit · 45 minutes`;
-      document.getElementById('booking-title').innerHTML = `A <span class="grad">€${priceStr}</span> fee secures your slot.`;
-      document.getElementById('pay-sub').textContent = 'The consultation fee is required to confirm the booking. It is fully credited against any package you choose afterwards. Choose a date and time in the next step.';
-      document.getElementById('pay-eyebrow').textContent = 'Step 1 of 3 · Secure payment';
-      paySubmit.querySelector('.btn-label').textContent = `Pay €${priceStr} & continue`;
+      document.getElementById('plan-label').textContent = currentPlan === 'Consultation' ? t.labelConsult : t.labelDeposit(currentPlan);
+      document.getElementById('booking-title').innerHTML = t.titleFee(priceStr);
+      document.getElementById('pay-sub').textContent = t.subFee;
+      document.getElementById('pay-eyebrow').textContent = t.stepPay1of3;
+      paySubmit.querySelector('.btn-label').textContent = t.btnPayContinue(priceStr);
     }
     document.getElementById('pay-amount').textContent = priceStr;
+  }
+
+  function openModal(trigger) {
+    const data = trigger ? trigger.dataset : {};
+    currentPlan = data.plan || 'Consultation';
+    currentPrice = +(data.price) || 59;
+    currentFlow = data.flow === 'package' ? 'package' : 'consultation';
+    const isPkg = currentFlow === 'package';
+
+    renderStep1();
 
     dots.forEach(d => {
       const i = +d.dataset.dot;
@@ -250,6 +356,8 @@ const BOOKING_MODAL_HTML = `
       d.classList.toggle('done', i < n);
       d.classList.toggle('active', i === n);
     });
+    if (n === 2) renderCalendar();
+    if (n === 3) renderSlotsLabels();
   }
 
   document.querySelectorAll('[data-open-booking]').forEach(b => {
@@ -261,6 +369,15 @@ const BOOKING_MODAL_HTML = `
   modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+
+  /* Language change: re-render dynamic strings to match new language */
+  document.addEventListener('velt:langchange', () => {
+    applyPlaceholders();
+    if (currentStep === 1) renderStep1();
+    if (currentStep === 2) renderCalendar();
+    if (currentStep === 3) renderSlotsLabels();
+    if (currentStep === 4) renderStep4();
   });
 
   /* -------- Input masks -------- */
@@ -281,6 +398,7 @@ const BOOKING_MODAL_HTML = `
 
   /* -------- Payment submit -------- */
   const payForm = document.getElementById('pay-form');
+  let lastFinalKind = 'slot'; // 'slot' | 'order'
   payForm.addEventListener('submit', (e) => {
     e.preventDefault();
 
@@ -304,7 +422,7 @@ const BOOKING_MODAL_HTML = `
 
     const origLabel = paySubmit.querySelector('.btn-label').textContent;
     paySubmit.disabled = true;
-    paySubmit.querySelector('.btn-label').innerHTML = 'Processing payment <span class="spinner"></span>';
+    paySubmit.querySelector('.btn-label').innerHTML = tr().btnProcessing + ' <span class="spinner"></span>';
     paySubmit.querySelector('.arrow').style.opacity = '0';
 
     setTimeout(() => {
@@ -315,7 +433,6 @@ const BOOKING_MODAL_HTML = `
         finalizePackage();
       } else {
         goStep(2);
-        renderCalendar();
       }
     }, 1600);
   });
@@ -326,21 +443,34 @@ const BOOKING_MODAL_HTML = `
     setTimeout(() => { el.style.borderColor = ''; }, 2000);
   }
 
+  let lastRef = '';
   function finalizePackage() {
-    const email = document.getElementById('pay-email').value.trim();
-    const ref = 'VLT-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+    lastFinalKind = 'order';
+    lastRef = 'VLT-' + Math.random().toString(36).slice(2, 8).toUpperCase();
     document.getElementById('row-when').style.display = 'none';
     document.getElementById('row-plan').style.display = '';
-    document.getElementById('final-plan').textContent = `${currentPlan} · €${fmtPrice(currentPrice)}`;
-    document.getElementById('final-email').textContent = email || '—';
-    document.getElementById('final-ref').textContent = ref;
-    document.getElementById('confirm-title').innerHTML = 'Your order is <span class="grad">confirmed</span>.';
-    document.getElementById('confirm-sub').textContent = 'A receipt has been sent to your email. Our specialist will reach out within 24 hours to onboard you and schedule any included sessions.';
+    renderStep4();
     goStep(4);
   }
 
+  function renderStep4() {
+    const t = tr();
+    const email = document.getElementById('pay-email').value.trim();
+    document.getElementById('final-email').textContent = email || '—';
+    document.getElementById('final-ref').textContent = lastRef;
+    if (lastFinalKind === 'order') {
+      document.getElementById('final-plan').textContent = `${currentPlan} · €${fmtPrice(currentPrice)}`;
+      document.getElementById('confirm-title').innerHTML = t.successTitleOrder;
+      document.getElementById('confirm-sub').textContent = t.successSubOrder;
+    } else {
+      const dateStr = selectedDate ? selectedDate.toLocaleDateString(t.locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '—';
+      document.getElementById('final-when').textContent = `${dateStr} · ${selectedSlot || ''}`;
+      document.getElementById('confirm-title').innerHTML = t.successTitleSlot;
+      document.getElementById('confirm-sub').textContent = t.successSubSlot;
+    }
+  }
+
   /* -------- Calendar -------- */
-  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   let viewYear, viewMonth;
   const todayDate = new Date(); todayDate.setHours(0,0,0,0);
   const maxDate = new Date(todayDate); maxDate.setMonth(maxDate.getMonth() + 3);
@@ -350,7 +480,7 @@ const BOOKING_MODAL_HTML = `
     const first = new Date(viewYear, viewMonth, 1);
     const last = new Date(viewYear, viewMonth + 1, 0);
     const startOffset = (first.getDay() + 6) % 7;
-    document.getElementById('cal-month-label').textContent = `${monthNames[viewMonth]} ${viewYear}`;
+    document.getElementById('cal-month-label').textContent = `${tr().months[viewMonth]} ${viewYear}`;
 
     const grid = document.getElementById('cal-grid');
     grid.innerHTML = '';
@@ -394,6 +524,11 @@ const BOOKING_MODAL_HTML = `
 
   /* -------- Slots -------- */
   const confirmBtn = document.getElementById('confirm-slot');
+  function renderSlotsLabels() {
+    if (!selectedDate) return;
+    const dateStr = selectedDate.toLocaleDateString(tr().locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('sel-date-label').textContent = dateStr;
+  }
   function renderSlots() {
     const grid = document.getElementById('slots-grid');
     grid.innerHTML = '';
@@ -401,8 +536,7 @@ const BOOKING_MODAL_HTML = `
     const seed = selectedDate.getDate() + selectedDate.getMonth() * 31;
     const taken = new Set([ times[(seed * 3) % times.length], times[(seed * 7 + 2) % times.length] ]);
 
-    const dateStr = selectedDate.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    document.getElementById('sel-date-label').textContent = dateStr;
+    renderSlotsLabels();
 
     selectedSlot = null;
     confirmBtn.disabled = true;
@@ -424,16 +558,11 @@ const BOOKING_MODAL_HTML = `
   }
 
   confirmBtn.addEventListener('click', () => {
-    const email = document.getElementById('pay-email').value.trim();
-    const dateStr = selectedDate.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    const ref = 'VLT-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+    lastFinalKind = 'slot';
+    lastRef = 'VLT-' + Math.random().toString(36).slice(2, 8).toUpperCase();
     document.getElementById('row-plan').style.display = 'none';
     document.getElementById('row-when').style.display = '';
-    document.getElementById('final-when').textContent = `${dateStr} · ${selectedSlot}`;
-    document.getElementById('final-email').textContent = email || '—';
-    document.getElementById('final-ref').textContent = ref;
-    document.getElementById('confirm-title').innerHTML = 'Your slot is <span class="grad">confirmed</span>.';
-    document.getElementById('confirm-sub').textContent = 'A confirmation and a calendar invite have been sent to your email. Our specialist will reach out shortly before the call.';
+    renderStep4();
     goStep(4);
   });
 })();

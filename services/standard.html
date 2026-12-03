@@ -7,6 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Inter:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="../styles.css">
+<script src="../i18n.js"></script>
 </head>
 <body>
 
@@ -21,116 +22,161 @@
     <nav class="nav">
       <a href="../index.html" class="logo">VELT PRIVATE</a>
       <ul class="nav-links">
-        <li><a href="../index.html#services">All services</a></li>
-        <li><a href="consultation.html">Consultation</a></li>
+        <li><a href="../index.html#services"><span lang="en">All services</span><span lang="ro">Toate serviciile</span></a></li>
+        <li><a href="consultation.html"><span lang="en">Consultation</span><span lang="ro">Consultație</span></a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
-      <button type="button" class="nav-cta" data-open-booking data-plan="Standard" data-price="1799" data-flow="package">Buy Standard</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="lang-toggle" data-lang-toggle>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="ro">RO</button>
+        </div>
+        <button type="button" class="nav-cta" data-open-booking data-plan="Standard" data-price="1799" data-flow="package">
+          <span lang="en">Buy Standard</span><span lang="ro">Cumpără Standard</span>
+        </button>
+      </div>
     </nav>
   </div>
 
   <section class="service-hero">
     <div class="breadcrumb">
-      <a href="../index.html">Home</a>
+      <a href="../index.html"><span lang="en">Home</span><span lang="ro">Acasă</span></a>
       <span class="sep">›</span>
-      <a href="../index.html#services">Services</a>
+      <a href="../index.html#services"><span lang="en">Services</span><span lang="ro">Servicii</span></a>
       <span class="sep">›</span>
       <span class="here">Standard</span>
     </div>
 
-    <div class="tier-chip">I · Recovery</div>
-    <h1>Standard <span class="grad">Recovery</span>.</h1>
-    <p class="lead">The essential recovery service for a closed, blocked or disabled Instagram account. Every case is handled by a dedicated specialist from first assessment to reactivation.</p>
+    <div class="tier-chip">I · <span lang="en">Recovery</span><span lang="ro">Recuperare</span></div>
+    <h1>
+      <span lang="en">Standard <span class="grad">Recovery</span>.</span>
+      <span lang="ro">Standard <span class="grad">Recuperare</span>.</span>
+    </h1>
+    <p class="lead">
+      <span lang="en">The essential recovery service for a closed, blocked or disabled Instagram account. Every case is handled by a dedicated specialist from first assessment to reactivation.</span>
+      <span lang="ro">Serviciul esențial de recuperare pentru un cont Instagram închis, blocat sau dezactivat. Fiecare caz este gestionat de un specialist dedicat, de la prima evaluare până la reactivare.</span>
+    </p>
 
     <div class="price-row">
       <span class="cur">€</span>
       <span class="num">1 799</span>
-      <span class="unit">one-time fee</span>
+      <span class="unit"><span lang="en">one-time fee</span><span lang="ro">tarif unic</span></span>
     </div>
 
     <div class="cta-row">
-      <button type="button" class="btn primary" data-open-booking data-plan="Standard" data-price="1799" data-flow="package">Buy Standard <span class="arrow">→</span></button>
-      <a href="../index.html#services" class="btn ghost">Compare packages</a>
+      <button type="button" class="btn primary" data-open-booking data-plan="Standard" data-price="1799" data-flow="package">
+        <span lang="en">Buy Standard</span><span lang="ro">Cumpără Standard</span>
+        <span class="arrow">→</span>
+      </button>
+      <a href="../index.html#services" class="btn ghost">
+        <span lang="en">Compare packages</span><span lang="ro">Compară pachetele</span>
+      </a>
     </div>
   </section>
 
   <section class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">What's included</div>
-      <h2>Every step of the recovery, <span class="grad">handled</span>.</h2>
-      <p>Clear, methodical work — no guesswork, no templates. Every submission is prepared from scratch around your specific case.</p>
+      <div class="sec-tag"><span lang="en">What's included</span><span lang="ro">Ce include</span></div>
+      <h2>
+        <span lang="en">Every step of the recovery, <span class="grad">handled</span>.</span>
+        <span lang="ro">Fiecare pas al recuperării, <span class="grad">gestionat</span>.</span>
+      </h2>
+      <p>
+        <span lang="en">Clear, methodical work — no guesswork, no templates. Every submission is prepared from scratch around your specific case.</span>
+        <span lang="ro">Muncă clară și metodică — fără presupuneri, fără șabloane. Fiecare cerere este pregătită de la zero, în jurul cazului tău specific.</span>
+      </p>
     </div>
     <ul class="included-list reveal-stagger">
-      <li>Detailed analysis of the blocked account and its full history</li>
-      <li>Identification of the exact cause behind the restriction</li>
-      <li>Specialist assistance by email, with timely replies on every development</li>
-      <li>Personalized recovery plan, built case by case</li>
-      <li>Preparation and tracking of all submissions to the platform</li>
-      <li>Post-recovery security guide to reduce the chance of a repeat incident</li>
-      <li>Final written intervention report</li>
+      <li><span lang="en">Detailed analysis of the blocked account and its full history</span><span lang="ro">Analiză detaliată a contului blocat și a întregului său istoric</span></li>
+      <li><span lang="en">Identification of the exact cause behind the restriction</span><span lang="ro">Identificarea cauzei exacte din spatele restricției</span></li>
+      <li><span lang="en">Specialist assistance by email, with timely replies on every development</span><span lang="ro">Asistență specializată pe email, cu răspunsuri prompte la fiecare evoluție</span></li>
+      <li><span lang="en">Personalized recovery plan, built case by case</span><span lang="ro">Plan de recuperare personalizat, construit caz cu caz</span></li>
+      <li><span lang="en">Preparation and tracking of all submissions to the platform</span><span lang="ro">Pregătirea și urmărirea tuturor cererilor către platformă</span></li>
+      <li><span lang="en">Post-recovery security guide to reduce the chance of a repeat incident</span><span lang="ro">Ghid de securizare după recuperare pentru a reduce riscul unui incident repetat</span></li>
+      <li><span lang="en">Final written intervention report</span><span lang="ro">Raport final scris al intervenției</span></li>
     </ul>
   </section>
 
   <section class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">How it works</div>
-      <h2>Four <span class="grad">clear</span> steps.</h2>
+      <div class="sec-tag"><span lang="en">How it works</span><span lang="ro">Cum funcționează</span></div>
+      <h2>
+        <span lang="en">Four <span class="grad">clear</span> steps.</span>
+        <span lang="ro">Patru pași <span class="grad">clari</span>.</span>
+      </h2>
     </div>
     <div class="process reveal-stagger">
       <div class="process-step">
         <span class="num">01</span>
-        <h4>Assessment</h4>
-        <p>You share the account and the context. We review the history, violations, and current state.</p>
+        <h4><span lang="en">Assessment</span><span lang="ro">Evaluare</span></h4>
+        <p><span lang="en">You share the account and the context. We review the history, violations, and current state.</span><span lang="ro">Ne împărtășești contul și contextul. Examinăm istoricul, încălcările și starea curentă.</span></p>
       </div>
       <div class="process-step">
         <span class="num">02</span>
-        <h4>Diagnosis</h4>
-        <p>We identify the exact cause of the restriction and map out every viable path forward.</p>
+        <h4><span lang="en">Diagnosis</span><span lang="ro">Diagnostic</span></h4>
+        <p><span lang="en">We identify the exact cause of the restriction and map out every viable path forward.</span><span lang="ro">Identificăm cauza exactă a restricției și trasăm toate căile viabile de urmat.</span></p>
       </div>
       <div class="process-step">
         <span class="num">03</span>
-        <h4>Submission</h4>
-        <p>Formal requests are prepared and sent to the platform, each tailored to your case.</p>
+        <h4><span lang="en">Submission</span><span lang="ro">Cerere</span></h4>
+        <p><span lang="en">Formal requests are prepared and sent to the platform, each tailored to your case.</span><span lang="ro">Cererile formale sunt pregătite și trimise către platformă, fiecare adaptată cazului tău.</span></p>
       </div>
       <div class="process-step">
         <span class="num">04</span>
-        <h4>Reactivation</h4>
-        <p>Once reactivated, you receive a security guide and a written report of the intervention.</p>
+        <h4><span lang="en">Reactivation</span><span lang="ro">Reactivare</span></h4>
+        <p><span lang="en">Once reactivated, you receive a security guide and a written report of the intervention.</span><span lang="ro">Odată reactivat, primești un ghid de securizare și un raport scris al intervenției.</span></p>
       </div>
     </div>
   </section>
 
   <section class="reveal">
     <div class="cta-band">
-      <h2>Ready to <span class="grad">recover</span> your account?</h2>
-      <p>The Standard package fee is one-time. Recovery depends on the account situation and the platform's decision — we commit to the method, with full transparency on every step.</p>
+      <h2>
+        <span lang="en">Ready to <span class="grad">recover</span> your account?</span>
+        <span lang="ro">Gata să îți <span class="grad">recuperezi</span> contul?</span>
+      </h2>
+      <p>
+        <span lang="en">The Standard package fee is one-time. Recovery depends on the account situation and the platform's decision — we commit to the method, with full transparency on every step.</span>
+        <span lang="ro">Tariful pachetului Standard este unic. Recuperarea depinde de situația contului și de decizia platformei — ne angajăm la metodă, cu transparență completă la fiecare pas.</span>
+      </p>
       <div class="cta-row">
-        <button type="button" class="btn primary" data-open-booking data-plan="Standard" data-price="1799" data-flow="package">Buy Standard <span class="arrow">→</span></button>
-        <button type="button" class="btn ghost" data-open-booking>Talk first (€59)</button>
+        <button type="button" class="btn primary" data-open-booking data-plan="Standard" data-price="1799" data-flow="package">
+          <span lang="en">Buy Standard</span><span lang="ro">Cumpără Standard</span>
+          <span class="arrow">→</span>
+        </button>
+        <button type="button" class="btn ghost" data-open-booking>
+          <span lang="en">Talk first (€59)</span><span lang="ro">Hai să vorbim întâi (€59)</span>
+        </button>
       </div>
     </div>
   </section>
 
   <section class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">Related</div>
-      <h2>Other <span class="grad">services</span></h2>
+      <div class="sec-tag"><span lang="en">Related</span><span lang="ro">Conexe</span></div>
+      <h2><span lang="en">Other <span class="grad">services</span></span><span lang="ro">Alte <span class="grad">servicii</span></span></h2>
     </div>
     <div class="related-services">
       <a class="related-link" href="advanced.html"><span class="name">Advanced · €2 899</span><span class="arrow">→</span></a>
       <a class="related-link" href="exclusive.html"><span class="name">Exclusive · €4 450</span><span class="arrow">→</span></a>
-      <a class="related-link" href="consultation.html"><span class="name">Consultation · €59</span><span class="arrow">→</span></a>
-      <a class="related-link" href="monthly-protection.html"><span class="name">Monthly Protection · €299</span><span class="arrow">→</span></a>
+      <a class="related-link" href="consultation.html"><span class="name"><span lang="en">Consultation</span><span lang="ro">Consultație</span> · €59</span><span class="arrow">→</span></a>
+      <a class="related-link" href="monthly-protection.html"><span class="name"><span lang="en">Monthly Protection</span><span lang="ro">Protecție lunară</span> · €299</span><span class="arrow">→</span></a>
     </div>
   </section>
 
   <section id="contact" class="reveal">
     <div class="contact-glass">
-      <h2>A single <span class="grad">point of contact</span>.<br>Reply within 24 hours.</h2>
-      <p class="lead">Direct access to the team through our official channels. No agents, no intermediaries, no communication through third parties.</p>
+      <h2>
+        <span lang="en">A single <span class="grad">point of contact</span>.<br>Reply within 24 hours.</span>
+        <span lang="ro">Un singur <span class="grad">punct de contact</span>.<br>Răspuns în 24 de ore.</span>
+      </h2>
+      <p class="lead">
+        <span lang="en">Direct access to the team through our official channels. No agents, no intermediaries, no communication through third parties.</span>
+        <span lang="ro">Acces direct la echipă prin canalele noastre oficiale. Fără agenți, fără intermediari, fără comunicare prin terți.</span>
+      </p>
       <div class="contact-cards">
         <a class="contact-card" href="mailto:velt_exclusive@yahoo.com">
-          <div class="lbl">Private email</div>
+          <div class="lbl"><span lang="en">Private email</span><span lang="ro">Email privat</span></div>
           <div class="val">velt_exclusive<br>@yahoo.com</div>
         </a>
         <a class="contact-card" href="https://www.instagram.com/velt_private" target="_blank" rel="noopener">
@@ -143,7 +189,10 @@
 
   <footer>
     <div class="logo-s">VELT PRIVATE</div>
-    <div class="meta">© 2026 · Discretion guaranteed · All rights reserved</div>
+    <div class="meta">
+      <span lang="en">© 2026 · Discretion guaranteed · All rights reserved</span>
+      <span lang="ro">© 2026 · Discreție garantată · Toate drepturile rezervate</span>
+    </div>
   </footer>
 </div>
 

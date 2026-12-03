@@ -7,6 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Inter:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script src="i18n.js"></script>
 </head>
 <body>
 
@@ -21,129 +22,202 @@
     <nav class="nav">
       <a href="index.html" class="logo">VELT PRIVATE</a>
       <ul class="nav-links">
-        <li><a href="#services">Services</a></li>
-        <li><a href="services/consultation.html">Consultation</a></li>
-        <li><a href="services/monthly-protection.html">Protection</a></li>
-        <li><a href="services/social-media.html">Promotion</a></li>
+        <li><a href="#services"><span lang="en">Services</span><span lang="ro">Servicii</span></a></li>
+        <li><a href="services/consultation.html"><span lang="en">Consultation</span><span lang="ro">Consultație</span></a></li>
+        <li><a href="services/monthly-protection.html"><span lang="en">Protection</span><span lang="ro">Protecție</span></a></li>
+        <li><a href="services/social-media.html"><span lang="en">Promotion</span><span lang="ro">Promovare</span></a></li>
       </ul>
-      <button type="button" class="nav-cta" data-open-booking>Contact</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="lang-toggle" data-lang-toggle>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="ro">RO</button>
+        </div>
+        <button type="button" class="nav-cta" data-open-booking>
+          <span lang="en">Contact</span><span lang="ro">Contact</span>
+        </button>
+      </div>
     </nav>
   </div>
 
   <section class="hero">
-    <div class="eyebrow"><span class="dot"></span>Private service · available 24/7</div>
-    <h1>Your accounts,<br><span class="grad">treated as an asset</span>.</h1>
-    <p>We recover closed or blocked social media accounts and build permanent protection around the active ones. Method, discretion, results — no intermediaries.</p>
+    <div class="eyebrow">
+      <span class="dot"></span>
+      <span lang="en">Private service · available 24/7</span>
+      <span lang="ro">Serviciu privat · disponibil 24/7</span>
+    </div>
+    <h1>
+      <span lang="en">Your accounts,<br><span class="grad">treated as an asset</span>.</span>
+      <span lang="ro">Conturile dumneavoastră,<br><span class="grad">tratate ca o avere</span>.</span>
+    </h1>
+    <p>
+      <span lang="en">We recover closed or blocked social media accounts and build permanent protection around the active ones. Method, discretion, results — no intermediaries.</span>
+      <span lang="ro">Recuperăm conturile de social media închise sau blocate și construim o protecție permanentă în jurul celor active. Metodă, discreție, rezultate — fără intermediari.</span>
+    </p>
     <div class="hero-cta">
-      <a href="#services" class="btn primary">Explore services <span class="arrow">→</span></a>
-      <button type="button" class="btn ghost" data-open-booking>Schedule a consultation</button>
+      <a href="#services" class="btn primary">
+        <span lang="en">Explore services</span><span lang="ro">Vezi serviciile</span>
+        <span class="arrow">→</span>
+      </a>
+      <button type="button" class="btn ghost" data-open-booking>
+        <span lang="en">Schedule a consultation</span><span lang="ro">Programează o consultație</span>
+      </button>
     </div>
   </section>
 
   <div class="stat-strip reveal-stagger">
     <div class="stat-cell">
       <div class="big">24/7</div>
-      <div class="lab">Availability</div>
+      <div class="lab"><span lang="en">Availability</span><span lang="ro">Disponibilitate</span></div>
     </div>
     <div class="stat-cell">
       <div class="big" data-count="30">30</div>
-      <div class="lab">Days of protection</div>
+      <div class="lab"><span lang="en">Days of protection</span><span lang="ro">Zile de protecție</span></div>
     </div>
     <div class="stat-cell">
       <div class="big">1:1</div>
-      <div class="lab">Dedicated specialist</div>
+      <div class="lab"><span lang="en">Dedicated specialist</span><span lang="ro">Specialist dedicat</span></div>
     </div>
     <div class="stat-cell">
       <div class="big">∞</div>
-      <div class="lab">Confidentiality</div>
+      <div class="lab"><span lang="en">Confidentiality</span><span lang="ro">Confidențialitate</span></div>
     </div>
   </div>
 
   <section id="services" class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">Our services</div>
-      <h2>Six services. <span class="grad">One standard</span>.</h2>
-      <p>Every service is run end-to-end by a dedicated specialist and begins with a thorough case assessment. Pick the one that fits your situation, or start with a consultation and we will recommend the right path.</p>
+      <div class="sec-tag">
+        <span lang="en">Our services</span><span lang="ro">Serviciile noastre</span>
+      </div>
+      <h2>
+        <span lang="en">Six services. <span class="grad">One standard</span>.</span>
+        <span lang="ro">Șase servicii. <span class="grad">Un singur standard</span>.</span>
+      </h2>
+      <p>
+        <span lang="en">Every service is run end-to-end by a dedicated specialist and begins with a thorough case assessment. Pick the one that fits your situation, or start with a consultation and we will recommend the right path.</span>
+        <span lang="ro">Fiecare serviciu este condus de la cap la coadă de un specialist dedicat și începe cu o evaluare detaliată a cazului. Alege-l pe cel potrivit situației tale, sau începe cu o consultație și îți recomandăm noi calea potrivită.</span>
+      </p>
     </div>
 
     <div class="service-grid reveal-stagger">
       <a class="service-card" href="services/standard.html">
-        <div class="tier">I · Recovery</div>
+        <div class="tier">I · <span lang="en">Recovery</span><span lang="ro">Recuperare</span></div>
         <h3>Standard</h3>
-        <p>The essential recovery service — detailed analysis, specialist assistance and a tailored plan to bring your account back.</p>
+        <p>
+          <span lang="en">The essential recovery service — detailed analysis, specialist assistance and a tailored plan to bring your account back.</span>
+          <span lang="ro">Serviciul esențial de recuperare — analiză detaliată, asistență specializată și un plan personalizat pentru a-ți aduce contul înapoi.</span>
+        </p>
         <div class="price">
           <span class="cur">€</span><span class="num">1 799</span>
-          <span class="unit">one-time</span>
+          <span class="unit"><span lang="en">one-time</span><span lang="ro">tarif unic</span></span>
         </div>
-        <span class="link">View package <span class="arrow">→</span></span>
+        <span class="link">
+          <span lang="en">View package</span><span lang="ro">Vezi pachetul</span>
+          <span class="arrow">→</span>
+        </span>
       </a>
 
       <a class="service-card featured" href="services/advanced.html">
-        <div class="ribbon">★ Recommended</div>
-        <div class="tier">II · Recovery &amp; Security</div>
+        <div class="ribbon">★ <span lang="en">Recommended</span><span lang="ro">Recomandat</span></div>
+        <div class="tier">II · <span lang="en">Recovery &amp; Security</span><span lang="ro">Recuperare &amp; Securitate</span></div>
         <h3>Advanced</h3>
-        <p>Everything in Standard, plus direct platform negotiation, legal documentation and priority handling of the case.</p>
+        <p>
+          <span lang="en">Everything in Standard, plus direct platform negotiation, legal documentation and priority handling of the case.</span>
+          <span lang="ro">Tot ce include Standard, plus negociere directă cu platforma, documentație legală și gestionare prioritară a cazului.</span>
+        </p>
         <div class="price">
           <span class="cur">€</span><span class="num">2 899</span>
-          <span class="unit">one-time</span>
+          <span class="unit"><span lang="en">one-time</span><span lang="ro">tarif unic</span></span>
         </div>
-        <span class="link">View package <span class="arrow">→</span></span>
+        <span class="link">
+          <span lang="en">View package</span><span lang="ro">Vezi pachetul</span>
+          <span class="arrow">→</span>
+        </span>
       </a>
 
       <a class="service-card" href="services/exclusive.html">
-        <div class="tier">III · Private Management</div>
+        <div class="tier">III · <span lang="en">Private Management</span><span lang="ro">Management Privat</span></div>
         <h3>Exclusive</h3>
-        <p>A dedicated 24/7 specialist, written recovery guarantee, full security audit and 30 days of post-recovery support.</p>
+        <p>
+          <span lang="en">A dedicated 24/7 specialist, written recovery guarantee, full security audit and 30 days of post-recovery support.</span>
+          <span lang="ro">Specialist dedicat 24/7, garanție scrisă de recuperare, audit complet de securitate și 30 de zile de suport post-recuperare.</span>
+        </p>
         <div class="price">
           <span class="cur">€</span><span class="num">4 450</span>
-          <span class="unit">one-time</span>
+          <span class="unit"><span lang="en">one-time</span><span lang="ro">tarif unic</span></span>
         </div>
-        <span class="link">View package <span class="arrow">→</span></span>
+        <span class="link">
+          <span lang="en">View package</span><span lang="ro">Vezi pachetul</span>
+          <span class="arrow">→</span>
+        </span>
       </a>
 
       <a class="service-card" href="services/consultation.html">
-        <div class="tier">IV · Before anything</div>
-        <h3>Scheduled consultation</h3>
-        <p>45 minutes with a specialist — case assessment, risk analysis and a concrete plan. The fee is credited against any package.</p>
+        <div class="tier">IV · <span lang="en">Before anything</span><span lang="ro">Înainte de orice</span></div>
+        <h3><span lang="en">Scheduled consultation</span><span lang="ro">Consultație programată</span></h3>
+        <p>
+          <span lang="en">45 minutes with a specialist — case assessment, risk analysis and a concrete plan. The fee is credited against any package.</span>
+          <span lang="ro">45 de minute cu un specialist — evaluarea cazului, analiza riscurilor și un plan concret. Suma se deduce din orice pachet.</span>
+        </p>
         <div class="price">
           <span class="cur">€</span><span class="num">59</span><span class="num-old">€299</span>
-          <span class="unit">per session</span>
+          <span class="unit"><span lang="en">per session</span><span lang="ro">pe ședință</span></span>
         </div>
-        <span class="link">Book a slot <span class="arrow">→</span></span>
+        <span class="link">
+          <span lang="en">Book a slot</span><span lang="ro">Rezervă un slot</span>
+          <span class="arrow">→</span>
+        </span>
       </a>
 
       <a class="service-card" href="services/monthly-protection.html">
-        <div class="tier">V · Ongoing</div>
-        <h3>Monthly protection</h3>
-        <p>30 days of continuous monitoring. If a block occurs during the period, recovery is included at no extra cost.</p>
+        <div class="tier">V · <span lang="en">Ongoing</span><span lang="ro">Continuu</span></div>
+        <h3><span lang="en">Monthly protection</span><span lang="ro">Protecție lunară</span></h3>
+        <p>
+          <span lang="en">30 days of continuous monitoring. If a block occurs during the period, recovery is included at no extra cost.</span>
+          <span lang="ro">30 de zile de monitorizare continuă. Dacă survine o blocare în această perioadă, recuperarea este inclusă fără cost suplimentar.</span>
+        </p>
         <div class="price">
           <span class="cur">€</span><span class="num">299</span>
-          <span class="unit">per month</span>
+          <span class="unit"><span lang="en">per month</span><span lang="ro">pe lună</span></span>
         </div>
-        <span class="link">Activate protection <span class="arrow">→</span></span>
+        <span class="link">
+          <span lang="en">Activate protection</span><span lang="ro">Activează protecția</span>
+          <span class="arrow">→</span>
+        </span>
       </a>
 
       <a class="service-card" href="services/social-media.html">
-        <div class="tier">VI · Beyond recovery</div>
-        <h3>Social media services</h3>
-        <p>Content strategy, professional management, paid campaigns and audience growth — for clients who want a consolidated presence.</p>
+        <div class="tier">VI · <span lang="en">Beyond recovery</span><span lang="ro">Dincolo de recuperare</span></div>
+        <h3><span lang="en">Social media services</span><span lang="ro">Servicii social media</span></h3>
+        <p>
+          <span lang="en">Content strategy, professional management, paid campaigns and audience growth — for clients who want a consolidated presence.</span>
+          <span lang="ro">Strategie de conținut, management profesional, campanii plătite și creștere de audiență — pentru clienții care doresc o prezență consolidată.</span>
+        </p>
         <div class="price">
           <span class="cur">€</span><span class="num">—</span>
-          <span class="unit">on request</span>
+          <span class="unit"><span lang="en">on request</span><span lang="ro">la cerere</span></span>
         </div>
-        <span class="link">See offerings <span class="arrow">→</span></span>
+        <span class="link">
+          <span lang="en">See offerings</span><span lang="ro">Vezi ofertele</span>
+          <span class="arrow">→</span>
+        </span>
       </a>
     </div>
   </section>
 
   <section id="contact" class="reveal">
     <div class="contact-glass">
-      <h2>A single <span class="grad">point of contact</span>.<br>Reply within 24 hours.</h2>
-      <p class="lead">Direct access to the team through our official channels. No agents, no intermediaries, no communication through third parties.</p>
+      <h2>
+        <span lang="en">A single <span class="grad">point of contact</span>.<br>Reply within 24 hours.</span>
+        <span lang="ro">Un singur <span class="grad">punct de contact</span>.<br>Răspuns în 24 de ore.</span>
+      </h2>
+      <p class="lead">
+        <span lang="en">Direct access to the team through our official channels. No agents, no intermediaries, no communication through third parties.</span>
+        <span lang="ro">Acces direct la echipă prin canalele noastre oficiale. Fără agenți, fără intermediari, fără comunicare prin terți.</span>
+      </p>
 
       <div class="contact-cards">
         <a class="contact-card" href="mailto:velt_exclusive@yahoo.com">
-          <div class="lbl">Private email</div>
+          <div class="lbl"><span lang="en">Private email</span><span lang="ro">Email privat</span></div>
           <div class="val">velt_exclusive<br>@yahoo.com</div>
         </a>
         <a class="contact-card" href="https://www.instagram.com/velt_private" target="_blank" rel="noopener">
@@ -156,11 +230,13 @@
 
   <footer>
     <div class="logo-s">VELT PRIVATE</div>
-    <div class="meta">© 2026 · Discretion guaranteed · All rights reserved</div>
+    <div class="meta">
+      <span lang="en">© 2026 · Discretion guaranteed · All rights reserved</span>
+      <span lang="ro">© 2026 · Discreție garantată · Toate drepturile rezervate</span>
+    </div>
   </footer>
 </div>
 
-<!-- Booking modal is injected by booking.js -->
 <script src="booking.js"></script>
 </body>
 </html>

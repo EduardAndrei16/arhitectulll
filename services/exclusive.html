@@ -7,6 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Inter:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="../styles.css">
+<script src="../i18n.js"></script>
 </head>
 <body>
 
@@ -21,117 +22,162 @@
     <nav class="nav">
       <a href="../index.html" class="logo">VELT PRIVATE</a>
       <ul class="nav-links">
-        <li><a href="../index.html#services">All services</a></li>
-        <li><a href="consultation.html">Consultation</a></li>
+        <li><a href="../index.html#services"><span lang="en">All services</span><span lang="ro">Toate serviciile</span></a></li>
+        <li><a href="consultation.html"><span lang="en">Consultation</span><span lang="ro">Consultație</span></a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
-      <button type="button" class="nav-cta" data-open-booking data-plan="Exclusive" data-price="4450" data-flow="package">Buy Exclusive</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="lang-toggle" data-lang-toggle>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="ro">RO</button>
+        </div>
+        <button type="button" class="nav-cta" data-open-booking data-plan="Exclusive" data-price="4450" data-flow="package">
+          <span lang="en">Buy Exclusive</span><span lang="ro">Cumpără Exclusive</span>
+        </button>
+      </div>
     </nav>
   </div>
 
   <section class="service-hero">
     <div class="breadcrumb">
-      <a href="../index.html">Home</a>
+      <a href="../index.html"><span lang="en">Home</span><span lang="ro">Acasă</span></a>
       <span class="sep">›</span>
-      <a href="../index.html#services">Services</a>
+      <a href="../index.html#services"><span lang="en">Services</span><span lang="ro">Servicii</span></a>
       <span class="sep">›</span>
       <span class="here">Exclusive</span>
     </div>
 
-    <div class="tier-chip">III · Private Management</div>
-    <h1>Exclusive <span class="grad">Private Management</span>.</h1>
-    <p class="lead">A dedicated 24/7 specialist, a direct channel with the platform, a written recovery guarantee and 30 days of post-recovery support. The full attention of our team, for a single account.</p>
+    <div class="tier-chip">III · <span lang="en">Private Management</span><span lang="ro">Management Privat</span></div>
+    <h1>
+      <span lang="en">Exclusive <span class="grad">Private Management</span>.</span>
+      <span lang="ro">Exclusive <span class="grad">Management Privat</span>.</span>
+    </h1>
+    <p class="lead">
+      <span lang="en">A dedicated 24/7 specialist, a direct channel with the platform, a written recovery guarantee and 30 days of post-recovery support. The full attention of our team, for a single account.</span>
+      <span lang="ro">Un specialist dedicat 24/7, un canal direct cu platforma, o garanție scrisă de recuperare și 30 de zile de suport post-recuperare. Atenția completă a echipei noastre, pentru un singur cont.</span>
+    </p>
 
     <div class="price-row">
       <span class="cur">€</span>
       <span class="num">4 450</span>
-      <span class="unit">one-time fee</span>
+      <span class="unit"><span lang="en">one-time fee</span><span lang="ro">tarif unic</span></span>
     </div>
 
     <div class="cta-row">
-      <button type="button" class="btn primary" data-open-booking data-plan="Exclusive" data-price="4450" data-flow="package">Buy Exclusive <span class="arrow">→</span></button>
-      <a href="../index.html#services" class="btn ghost">Compare packages</a>
+      <button type="button" class="btn primary" data-open-booking data-plan="Exclusive" data-price="4450" data-flow="package">
+        <span lang="en">Buy Exclusive</span><span lang="ro">Cumpără Exclusive</span>
+        <span class="arrow">→</span>
+      </button>
+      <a href="../index.html#services" class="btn ghost">
+        <span lang="en">Compare packages</span><span lang="ro">Compară pachetele</span>
+      </a>
     </div>
   </section>
 
   <section class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">What's included</div>
-      <h2>The <span class="grad">full</span> attention of the team.</h2>
-      <p>Everything from the Advanced package, with a dedicated 24/7 specialist, a direct line into the platform, and extended support after reactivation.</p>
+      <div class="sec-tag"><span lang="en">What's included</span><span lang="ro">Ce include</span></div>
+      <h2>
+        <span lang="en">The <span class="grad">full</span> attention of the team.</span>
+        <span lang="ro">Atenția <span class="grad">completă</span> a echipei.</span>
+      </h2>
+      <p>
+        <span lang="en">Everything from the Advanced package, with a dedicated 24/7 specialist, a direct line into the platform, and extended support after reactivation.</span>
+        <span lang="ro">Tot din pachetul Advanced, cu un specialist dedicat 24/7, o linie directă cu platforma și suport extins după reactivare.</span>
+      </p>
     </div>
     <ul class="included-list reveal-stagger">
-      <li>Everything in the Advanced package</li>
-      <li>Dedicated 24/7 specialist — direct WhatsApp &amp; call access</li>
-      <li>Direct channel with the platform through established contacts</li>
-      <li>Written recovery guarantee — refund terms stated upfront</li>
-      <li>Full security audit of Instagram, linked email and connected Meta accounts</li>
-      <li>Brand rehabilitation assistance — bio, highlights, link structure</li>
-      <li>Weekly security checks during the support window</li>
-      <li>30 days of post-recovery support</li>
+      <li><span lang="en">Everything in the Advanced package</span><span lang="ro">Tot ce include pachetul Advanced</span></li>
+      <li><span lang="en">Dedicated 24/7 specialist — direct WhatsApp &amp; call access</span><span lang="ro">Specialist dedicat 24/7 — acces direct prin WhatsApp și apeluri</span></li>
+      <li><span lang="en">Direct channel with the platform through established contacts</span><span lang="ro">Canal direct cu platforma prin contacte stabilite</span></li>
+      <li><span lang="en">Written recovery guarantee — refund terms stated upfront</span><span lang="ro">Garanție scrisă de recuperare — termeni de refund stabiliți din start</span></li>
+      <li><span lang="en">Full security audit of Instagram, linked email and connected Meta accounts</span><span lang="ro">Audit complet de securitate pentru Instagram, emailul asociat și conturile Meta conectate</span></li>
+      <li><span lang="en">Brand rehabilitation assistance — bio, highlights, link structure</span><span lang="ro">Asistență de reabilitare a brandului — bio, highlights, structura link-urilor</span></li>
+      <li><span lang="en">Weekly security checks during the support window</span><span lang="ro">Verificări săptămânale de securitate în fereastra de suport</span></li>
+      <li><span lang="en">30 days of post-recovery support</span><span lang="ro">30 de zile de suport post-recuperare</span></li>
     </ul>
   </section>
 
   <section class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">How it works</div>
-      <h2>White-glove <span class="grad">end to end</span>.</h2>
+      <div class="sec-tag"><span lang="en">How it works</span><span lang="ro">Cum funcționează</span></div>
+      <h2>
+        <span lang="en">White-glove <span class="grad">end to end</span>.</span>
+        <span lang="ro">White-glove <span class="grad">de la cap la coadă</span>.</span>
+      </h2>
     </div>
     <div class="process reveal-stagger">
       <div class="process-step">
         <span class="num">01</span>
-        <h4>Onboarding</h4>
-        <p>60-minute private intake. You are introduced to your dedicated specialist and given a direct contact number.</p>
+        <h4><span lang="en">Onboarding</span><span lang="ro">Onboarding</span></h4>
+        <p><span lang="en">60-minute private intake. You are introduced to your dedicated specialist and given a direct contact number.</span><span lang="ro">Intake privat de 60 de minute. Ești prezentat specialistului dedicat și primești un număr direct de contact.</span></p>
       </div>
       <div class="process-step">
         <span class="num">02</span>
-        <h4>Platform channel</h4>
-        <p>Your case is routed through our established contacts at the platform, bypassing the standard review queue where possible.</p>
+        <h4><span lang="en">Platform channel</span><span lang="ro">Canal platformă</span></h4>
+        <p><span lang="en">Your case is routed through our established contacts at the platform, bypassing the standard review queue where possible.</span><span lang="ro">Cazul tău este direcționat prin contactele noastre stabilite la platformă, ocolind coada standard de review acolo unde e posibil.</span></p>
       </div>
       <div class="process-step">
         <span class="num">03</span>
-        <h4>Guarantee</h4>
-        <p>A written agreement with clearly stated refund conditions is signed before work begins.</p>
+        <h4><span lang="en">Guarantee</span><span lang="ro">Garanție</span></h4>
+        <p><span lang="en">A written agreement with clearly stated refund conditions is signed before work begins.</span><span lang="ro">Un acord scris cu condiții clare de refund este semnat înainte de începerea lucrului.</span></p>
       </div>
       <div class="process-step">
         <span class="num">04</span>
-        <h4>Aftercare</h4>
-        <p>30 days of monitoring, weekly check-ins and brand rehabilitation — bio, highlights, link structure.</p>
+        <h4><span lang="en">Aftercare</span><span lang="ro">Aftercare</span></h4>
+        <p><span lang="en">30 days of monitoring, weekly check-ins and brand rehabilitation — bio, highlights, link structure.</span><span lang="ro">30 de zile de monitorizare, check-in-uri săptămânale și reabilitarea brandului — bio, highlights, structura link-urilor.</span></p>
       </div>
     </div>
   </section>
 
   <section class="reveal">
     <div class="cta-band">
-      <h2>The <span class="grad">top tier</span>.</h2>
-      <p>Exclusive is for clients whose account represents significant personal or business value. Written guarantee, direct line to the platform, 24/7 access to your specialist.</p>
+      <h2>
+        <span lang="en">The <span class="grad">top tier</span>.</span>
+        <span lang="ro">Nivelul <span class="grad">de top</span>.</span>
+      </h2>
+      <p>
+        <span lang="en">Exclusive is for clients whose account represents significant personal or business value. Written guarantee, direct line to the platform, 24/7 access to your specialist.</span>
+        <span lang="ro">Exclusive este pentru clienții al căror cont reprezintă valoare personală sau de business semnificativă. Garanție scrisă, linie directă cu platforma, acces 24/7 la specialistul tău.</span>
+      </p>
       <div class="cta-row">
-        <button type="button" class="btn primary" data-open-booking data-plan="Exclusive" data-price="4450" data-flow="package">Buy Exclusive <span class="arrow">→</span></button>
-        <button type="button" class="btn ghost" data-open-booking>Talk first (€59)</button>
+        <button type="button" class="btn primary" data-open-booking data-plan="Exclusive" data-price="4450" data-flow="package">
+          <span lang="en">Buy Exclusive</span><span lang="ro">Cumpără Exclusive</span>
+          <span class="arrow">→</span>
+        </button>
+        <button type="button" class="btn ghost" data-open-booking>
+          <span lang="en">Talk first (€59)</span><span lang="ro">Hai să vorbim întâi (€59)</span>
+        </button>
       </div>
     </div>
   </section>
 
   <section class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">Related</div>
-      <h2>Other <span class="grad">services</span></h2>
+      <div class="sec-tag"><span lang="en">Related</span><span lang="ro">Conexe</span></div>
+      <h2><span lang="en">Other <span class="grad">services</span></span><span lang="ro">Alte <span class="grad">servicii</span></span></h2>
     </div>
     <div class="related-services">
       <a class="related-link" href="standard.html"><span class="name">Standard · €1 799</span><span class="arrow">→</span></a>
       <a class="related-link" href="advanced.html"><span class="name">Advanced · €2 899</span><span class="arrow">→</span></a>
-      <a class="related-link" href="consultation.html"><span class="name">Consultation · €59</span><span class="arrow">→</span></a>
-      <a class="related-link" href="monthly-protection.html"><span class="name">Monthly Protection · €299</span><span class="arrow">→</span></a>
+      <a class="related-link" href="consultation.html"><span class="name"><span lang="en">Consultation</span><span lang="ro">Consultație</span> · €59</span><span class="arrow">→</span></a>
+      <a class="related-link" href="monthly-protection.html"><span class="name"><span lang="en">Monthly Protection</span><span lang="ro">Protecție lunară</span> · €299</span><span class="arrow">→</span></a>
     </div>
   </section>
 
   <section id="contact" class="reveal">
     <div class="contact-glass">
-      <h2>A single <span class="grad">point of contact</span>.<br>Reply within 24 hours.</h2>
-      <p class="lead">Direct access to the team through our official channels. No agents, no intermediaries, no communication through third parties.</p>
+      <h2>
+        <span lang="en">A single <span class="grad">point of contact</span>.<br>Reply within 24 hours.</span>
+        <span lang="ro">Un singur <span class="grad">punct de contact</span>.<br>Răspuns în 24 de ore.</span>
+      </h2>
+      <p class="lead">
+        <span lang="en">Direct access to the team through our official channels. No agents, no intermediaries, no communication through third parties.</span>
+        <span lang="ro">Acces direct la echipă prin canalele noastre oficiale. Fără agenți, fără intermediari, fără comunicare prin terți.</span>
+      </p>
       <div class="contact-cards">
         <a class="contact-card" href="mailto:velt_exclusive@yahoo.com">
-          <div class="lbl">Private email</div>
+          <div class="lbl"><span lang="en">Private email</span><span lang="ro">Email privat</span></div>
           <div class="val">velt_exclusive<br>@yahoo.com</div>
         </a>
         <a class="contact-card" href="https://www.instagram.com/velt_private" target="_blank" rel="noopener">
@@ -144,7 +190,10 @@
 
   <footer>
     <div class="logo-s">VELT PRIVATE</div>
-    <div class="meta">© 2026 · Discretion guaranteed · All rights reserved</div>
+    <div class="meta">
+      <span lang="en">© 2026 · Discretion guaranteed · All rights reserved</span>
+      <span lang="ro">© 2026 · Discreție garantată · Toate drepturile rezervate</span>
+    </div>
   </footer>
 </div>
 

@@ -7,6 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Inter:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="../styles.css">
+<script src="../i18n.js"></script>
 </head>
 <body>
 
@@ -21,123 +22,168 @@
     <nav class="nav">
       <a href="../index.html" class="logo">VELT PRIVATE</a>
       <ul class="nav-links">
-        <li><a href="../index.html#services">All services</a></li>
-        <li><a href="consultation.html">Consultation</a></li>
+        <li><a href="../index.html#services"><span lang="en">All services</span><span lang="ro">Toate serviciile</span></a></li>
+        <li><a href="consultation.html"><span lang="en">Consultation</span><span lang="ro">Consultație</span></a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
-      <button type="button" class="nav-cta" data-open-booking>Request proposal</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="lang-toggle" data-lang-toggle>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="ro">RO</button>
+        </div>
+        <button type="button" class="nav-cta" data-open-booking>
+          <span lang="en">Request proposal</span><span lang="ro">Cere o propunere</span>
+        </button>
+      </div>
     </nav>
   </div>
 
   <section class="service-hero">
     <div class="breadcrumb">
-      <a href="../index.html">Home</a>
+      <a href="../index.html"><span lang="en">Home</span><span lang="ro">Acasă</span></a>
       <span class="sep">›</span>
-      <a href="../index.html#services">Services</a>
+      <a href="../index.html#services"><span lang="en">Services</span><span lang="ro">Servicii</span></a>
       <span class="sep">›</span>
-      <span class="here">Social Media</span>
+      <span class="here"><span lang="en">Social Media</span><span lang="ro">Social Media</span></span>
     </div>
 
-    <div class="tier-chip">VI · Beyond recovery</div>
-    <h1>Social media <span class="grad">done privately</span>.</h1>
-    <p class="lead">For clients who want more than recovery — a consolidated presence, built and maintained by the same team. Four services, scoped per client, delivered as one coordinated program.</p>
+    <div class="tier-chip">VI · <span lang="en">Beyond recovery</span><span lang="ro">Dincolo de recuperare</span></div>
+    <h1>
+      <span lang="en">Social media <span class="grad">done privately</span>.</span>
+      <span lang="ro">Social media <span class="grad">făcut privat</span>.</span>
+    </h1>
+    <p class="lead">
+      <span lang="en">For clients who want more than recovery — a consolidated presence, built and maintained by the same team. Four services, scoped per client, delivered as one coordinated program.</span>
+      <span lang="ro">Pentru clienții care doresc mai mult decât recuperare — o prezență consolidată, construită și menținută de aceeași echipă. Patru servicii, dimensionate per client, livrate ca un program coordonat.</span>
+    </p>
 
     <div class="price-row">
       <span class="num">—</span>
-      <span class="unit">pricing on request</span>
+      <span class="unit"><span lang="en">pricing on request</span><span lang="ro">preț la cerere</span></span>
     </div>
 
     <div class="cta-row">
-      <button type="button" class="btn primary" data-open-booking>Book a discovery call <span class="arrow">→</span></button>
-      <a href="../index.html#contact" class="btn ghost">Email us directly</a>
+      <button type="button" class="btn primary" data-open-booking>
+        <span lang="en">Book a discovery call</span><span lang="ro">Rezervă un apel de descoperire</span>
+        <span class="arrow">→</span>
+      </button>
+      <a href="../index.html#contact" class="btn ghost">
+        <span lang="en">Email us directly</span><span lang="ro">Scrie-ne direct</span>
+      </a>
     </div>
   </section>
 
   <section class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">Four offerings</div>
-      <h2>Composable, <span class="grad">not packaged</span>.</h2>
-      <p>Each offering can run on its own or combined with the others. Scopes, retainers and KPIs are set during the discovery call, not sold off a menu.</p>
+      <div class="sec-tag"><span lang="en">Four offerings</span><span lang="ro">Patru oferte</span></div>
+      <h2>
+        <span lang="en">Composable, <span class="grad">not packaged</span>.</span>
+        <span lang="ro">Compozabile, <span class="grad">nu împachetate</span>.</span>
+      </h2>
+      <p>
+        <span lang="en">Each offering can run on its own or combined with the others. Scopes, retainers and KPIs are set during the discovery call, not sold off a menu.</span>
+        <span lang="ro">Fiecare ofertă poate rula singură sau combinată cu celelalte. Scopul, retainerele și KPI-urile sunt stabilite în timpul apelului de descoperire, nu vândute de pe un meniu.</span>
+      </p>
     </div>
     <div class="features-grid reveal-stagger">
       <div class="feature-card">
         <span class="idx">01</span>
-        <h3>Content strategy</h3>
-        <p>Monthly editorial plan, visual direction, posting calendar and the key themes your account should own. We study the audience, not just the feed.</p>
+        <h3><span lang="en">Content strategy</span><span lang="ro">Strategie de conținut</span></h3>
+        <p><span lang="en">Monthly editorial plan, visual direction, posting calendar and the key themes your account should own. We study the audience, not just the feed.</span><span lang="ro">Plan editorial lunar, direcție vizuală, calendar de postare și temele-cheie pe care ar trebui să le dețină contul tău. Studiem audiența, nu doar feed-ul.</span></p>
       </div>
       <div class="feature-card">
         <span class="idx">02</span>
-        <h3>Professional management</h3>
-        <p>Daily operation — scheduling, replies, moderation, qualified interaction with your community. One operator, one voice, under agreed guardrails.</p>
+        <h3><span lang="en">Professional management</span><span lang="ro">Management profesional</span></h3>
+        <p><span lang="en">Daily operation — scheduling, replies, moderation, qualified interaction with your community. One operator, one voice, under agreed guardrails.</span><span lang="ro">Operare zilnică — planificare, răspunsuri, moderare, interacțiune calificată cu comunitatea ta. Un singur operator, o singură voce, sub reguli agreate.</span></p>
       </div>
       <div class="feature-card">
         <span class="idx">03</span>
-        <h3>Paid campaigns</h3>
-        <p>Precise targeting, careful budgeting, refined creatives and transparent weekly reporting. We tell you what's working and what isn't — unfiltered.</p>
+        <h3><span lang="en">Paid campaigns</span><span lang="ro">Campanii plătite</span></h3>
+        <p><span lang="en">Precise targeting, careful budgeting, refined creatives and transparent weekly reporting. We tell you what's working and what isn't — unfiltered.</span><span lang="ro">Targetare precisă, bugetare atentă, creative rafinate și raportare săptămânală transparentă. Îți spunem ce funcționează și ce nu — fără filtre.</span></p>
       </div>
       <div class="feature-card">
         <span class="idx">04</span>
-        <h3>Audience growth</h3>
-        <p>Organic growth, curated collaborations and development of an authentic community. No bots, no pods, no shortcuts that will cost you later.</p>
+        <h3><span lang="en">Audience growth</span><span lang="ro">Creștere audiență</span></h3>
+        <p><span lang="en">Organic growth, curated collaborations and development of an authentic community. No bots, no pods, no shortcuts that will cost you later.</span><span lang="ro">Creștere organică, colaborări curatoriate și dezvoltarea unei comunități autentice. Fără boți, fără pod-uri, fără scurtături care te vor costa mai târziu.</span></p>
       </div>
     </div>
   </section>
 
   <section class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">How we engage</div>
-      <h2>Three stages, <span class="grad">no boilerplate</span>.</h2>
+      <div class="sec-tag"><span lang="en">How we engage</span><span lang="ro">Cum lucrăm</span></div>
+      <h2>
+        <span lang="en">Three stages, <span class="grad">no boilerplate</span>.</span>
+        <span lang="ro">Trei etape, <span class="grad">fără șabloane</span>.</span>
+      </h2>
     </div>
     <div class="process reveal-stagger">
       <div class="process-step">
         <span class="num">01</span>
-        <h4>Discovery</h4>
-        <p>A 45-minute call to understand the brand, the audience and the goals. The €59 fee is credited against the proposal.</p>
+        <h4><span lang="en">Discovery</span><span lang="ro">Descoperire</span></h4>
+        <p><span lang="en">A 45-minute call to understand the brand, the audience and the goals. The €59 fee is credited against the proposal.</span><span lang="ro">Un apel de 45 de minute pentru a înțelege brandul, audiența și obiectivele. Taxa de €59 se deduce din propunere.</span></p>
       </div>
       <div class="process-step">
         <span class="num">02</span>
-        <h4>Proposal</h4>
-        <p>Scope, KPIs, retainer and timeline — written, specific, and signed before any work begins.</p>
+        <h4><span lang="en">Proposal</span><span lang="ro">Propunere</span></h4>
+        <p><span lang="en">Scope, KPIs, retainer and timeline — written, specific, and signed before any work begins.</span><span lang="ro">Scop, KPI-uri, retainer și termene — scrise, specifice și semnate înainte de începerea oricărei munci.</span></p>
       </div>
       <div class="process-step">
         <span class="num">03</span>
-        <h4>Delivery</h4>
-        <p>Monthly retainer with weekly reporting. Reviews at 30 and 90 days to adjust scope and KPIs honestly.</p>
+        <h4><span lang="en">Delivery</span><span lang="ro">Livrare</span></h4>
+        <p><span lang="en">Monthly retainer with weekly reporting. Reviews at 30 and 90 days to adjust scope and KPIs honestly.</span><span lang="ro">Retainer lunar cu raportare săptămânală. Review-uri la 30 și 90 de zile pentru a ajusta scopul și KPI-urile onest.</span></p>
       </div>
     </div>
   </section>
 
   <section class="reveal">
     <div class="cta-band">
-      <h2>Start with a <span class="grad">conversation</span>.</h2>
-      <p>No templates, no cold pitches. Book a discovery call — we listen, we study the account, and we come back with a proposal only if the fit is right.</p>
+      <h2>
+        <span lang="en">Start with a <span class="grad">conversation</span>.</span>
+        <span lang="ro">Începe cu o <span class="grad">conversație</span>.</span>
+      </h2>
+      <p>
+        <span lang="en">No templates, no cold pitches. Book a discovery call — we listen, we study the account, and we come back with a proposal only if the fit is right.</span>
+        <span lang="ro">Fără șabloane, fără pitch-uri la rece. Rezervă un apel de descoperire — ascultăm, studiem contul și revenim cu o propunere doar dacă există potrivire.</span>
+      </p>
       <div class="cta-row">
-        <button type="button" class="btn primary" data-open-booking>Book a discovery call <span class="arrow">→</span></button>
-        <a href="mailto:velt_exclusive@yahoo.com" class="btn ghost">Email instead</a>
+        <button type="button" class="btn primary" data-open-booking>
+          <span lang="en">Book a discovery call</span><span lang="ro">Rezervă un apel de descoperire</span>
+          <span class="arrow">→</span>
+        </button>
+        <a href="mailto:velt_exclusive@yahoo.com" class="btn ghost">
+          <span lang="en">Email instead</span><span lang="ro">Trimite email</span>
+        </a>
       </div>
     </div>
   </section>
 
   <section class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">Related</div>
-      <h2>Other <span class="grad">services</span></h2>
+      <div class="sec-tag"><span lang="en">Related</span><span lang="ro">Conexe</span></div>
+      <h2><span lang="en">Other <span class="grad">services</span></span><span lang="ro">Alte <span class="grad">servicii</span></span></h2>
     </div>
     <div class="related-services">
       <a class="related-link" href="standard.html"><span class="name">Standard · €1 799</span><span class="arrow">→</span></a>
       <a class="related-link" href="advanced.html"><span class="name">Advanced · €2 899</span><span class="arrow">→</span></a>
       <a class="related-link" href="exclusive.html"><span class="name">Exclusive · €4 450</span><span class="arrow">→</span></a>
-      <a class="related-link" href="monthly-protection.html"><span class="name">Monthly Protection · €299</span><span class="arrow">→</span></a>
+      <a class="related-link" href="monthly-protection.html"><span class="name"><span lang="en">Monthly Protection</span><span lang="ro">Protecție lunară</span> · €299</span><span class="arrow">→</span></a>
     </div>
   </section>
 
   <section id="contact" class="reveal">
     <div class="contact-glass">
-      <h2>A single <span class="grad">point of contact</span>.<br>Reply within 24 hours.</h2>
-      <p class="lead">Direct access to the team through our official channels. No agents, no intermediaries, no communication through third parties.</p>
+      <h2>
+        <span lang="en">A single <span class="grad">point of contact</span>.<br>Reply within 24 hours.</span>
+        <span lang="ro">Un singur <span class="grad">punct de contact</span>.<br>Răspuns în 24 de ore.</span>
+      </h2>
+      <p class="lead">
+        <span lang="en">Direct access to the team through our official channels. No agents, no intermediaries, no communication through third parties.</span>
+        <span lang="ro">Acces direct la echipă prin canalele noastre oficiale. Fără agenți, fără intermediari, fără comunicare prin terți.</span>
+      </p>
       <div class="contact-cards">
         <a class="contact-card" href="mailto:velt_exclusive@yahoo.com">
-          <div class="lbl">Private email</div>
+          <div class="lbl"><span lang="en">Private email</span><span lang="ro">Email privat</span></div>
           <div class="val">velt_exclusive<br>@yahoo.com</div>
         </a>
         <a class="contact-card" href="https://www.instagram.com/velt_private" target="_blank" rel="noopener">
@@ -150,7 +196,10 @@
 
   <footer>
     <div class="logo-s">VELT PRIVATE</div>
-    <div class="meta">© 2026 · Discretion guaranteed · All rights reserved</div>
+    <div class="meta">
+      <span lang="en">© 2026 · Discretion guaranteed · All rights reserved</span>
+      <span lang="ro">© 2026 · Discreție garantată · Toate drepturile rezervate</span>
+    </div>
   </footer>
 </div>
 

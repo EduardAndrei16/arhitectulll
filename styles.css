@@ -227,6 +227,40 @@ body::before {
 .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 30px -10px rgba(201,169,97,0.6); }
 @media (max-width: 720px) { .nav-links { display: none; } }
 
+/* Language toggle */
+html[lang="en"] [lang="ro"],
+html[lang="ro"] [lang="en"] { display: none !important; }
+
+.lang-toggle {
+  display: inline-flex;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 100px;
+  padding: 2px;
+  gap: 2px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.lang-toggle button {
+  background: transparent;
+  border: 0;
+  color: var(--ink-muted);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  padding: 7px 12px;
+  border-radius: 100px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 500;
+  transition: all 0.3s var(--ease-out);
+  text-transform: uppercase;
+}
+.lang-toggle button:hover { color: var(--gold-3); }
+.lang-toggle button.active {
+  background: var(--gold-grad);
+  color: var(--bg);
+}
+
 /* HERO (landing) */
 .hero {
   padding-block: 80px 60px;
@@ -1360,4 +1394,199 @@ footer .meta {
   animation: rotate360 0.8s linear infinite;
   display: inline-block;
   vertical-align: middle;
+}
+
+/* ============================================================================
+   MOBILE OPTIMIZATIONS
+   ============================================================================ */
+
+/* Hamburger button (hidden on desktop) */
+.nav-menu-btn {
+  display: none;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--ink);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all 0.3s var(--ease-out);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  flex-shrink: 0;
+}
+.nav-menu-btn:hover { color: var(--gold-3); border-color: var(--gold-3); }
+.nav-menu-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; }
+
+/* Tablet / small laptop */
+@media (max-width: 860px) {
+  .section-head, .sec-head { margin-bottom: 40px; }
+}
+
+/* Mobile: hamburger + compact nav */
+@media (max-width: 720px) {
+  .nav-menu-btn { display: inline-flex; }
+  .nav {
+    position: relative;
+    padding: 8px 10px 8px 20px;
+    gap: 8px;
+  }
+  .nav .logo { font-size: 18px; letter-spacing: 0.22em; }
+  .nav-cta { padding: 10px 14px; font-size: 10px; letter-spacing: 0.15em; min-height: 36px; }
+  .nav-links { display: none !important; }
+  .nav-links.open {
+    display: flex !important;
+    flex-direction: column;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    background: rgba(14, 11, 7, 0.96);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 8px 24px;
+    gap: 0;
+    z-index: 14;
+    animation: fadeUp 0.3s var(--ease-silk);
+    box-shadow: 0 24px 60px -24px rgba(0,0,0,0.7);
+  }
+  .nav-links.open li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .nav-links.open li:last-child { border-bottom: 0; }
+  .nav-links.open a {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    display: block;
+    width: 100%;
+    color: var(--ink);
+    padding: 4px 0;
+  }
+  .nav-links.open a::after { display: none; }
+  .lang-toggle button { padding: 8px 11px; font-size: 11px; }
+}
+
+/* Compact spacing on phones */
+@media (max-width: 640px) {
+  .hero { padding-block: 50px 40px; }
+  .hero h1 { margin-bottom: 24px; }
+  .hero p { font-size: 17px; margin-bottom: 32px; }
+  section { padding-block: 60px 16px; }
+  .sec-head { margin-bottom: 36px; }
+  .sec-head h2 { margin-bottom: 14px; }
+  .service-hero { padding-block: 32px 40px; }
+  .service-hero h1 { margin-bottom: 20px; }
+  .service-hero .lead { font-size: 16px; margin-bottom: 28px; }
+  .service-hero .price-row { margin-bottom: 28px; }
+  .service-card { padding: 28px 24px; }
+  .service-card h3 { font-size: 28px; }
+  .service-card .price .num { font-size: 36px; }
+  .stat-cell { padding: 20px 14px; }
+  .stat-cell .big { font-size: 32px; }
+  .stat-cell .lab { font-size: 10px; letter-spacing: 0.18em; }
+  .cta-band { padding: 48px 24px; }
+  .cta-band p { font-size: 15px; }
+  .feature-card, .process-step, .promo-item { padding: 22px 20px; }
+  .feature-card h3 { font-size: 20px; }
+  .process-step .num { font-size: 40px; }
+  .process-step h4 { font-size: 20px; }
+  .pack-price .num { font-size: 52px; }
+  .bento-cell { padding: 28px 24px; }
+  .bento-cell h3 { font-size: 30px; }
+  .bento-cell .price-xl .num { font-size: 56px; }
+  .bento-cell .price-xl .num-old { font-size: 26px; }
+  .contact-glass .lead { font-size: 15px; margin-bottom: 36px; }
+  .contact-card { padding: 22px 20px; }
+  .contact-card .val { font-size: 18px; }
+}
+
+/* Small phones (iPhone SE and up) */
+@media (max-width: 480px) {
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  body { font-size: 16px; }
+  .btn { padding: 14px 20px; font-size: 12px; min-height: 44px; }
+  .btn-wide { padding: 16px 20px; }
+  .hero-cta,
+  .cta-row {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .hero-cta .btn,
+  .cta-row .btn { justify-content: center; width: 100%; }
+  .service-hero .price-row .num { font-size: 72px; }
+  .service-hero .price-row .num-old { font-size: 28px; }
+  .service-hero .price-row .cur { font-size: 26px; }
+  .breadcrumb { font-size: 10px; letter-spacing: 0.18em; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .included-list li { padding: 16px 16px 16px 44px; font-size: 13px; }
+  .included-list li::before { left: 16px; top: 20px; width: 12px; height: 8px; }
+  .related-link { padding: 18px 20px; }
+  .related-link .name { font-size: 17px; }
+  .tier-chip { font-size: 10px; padding: 6px 14px; }
+  footer { padding: 36px 0 32px; margin-top: 40px; }
+  footer .meta { font-size: 10px; }
+}
+
+/* Modal mobile */
+@media (max-width: 500px) {
+  .modal-backdrop { padding: 12px; align-items: flex-start; padding-top: 28px; }
+  .modal { max-height: calc(100vh - 56px); }
+  .modal-body { padding: 44px 20px 28px; }
+  .modal h3.modal-title { font-size: 28px; line-height: 1.08; }
+  .modal-sub { font-size: 14px; margin-bottom: 22px; }
+  .pay-summary { padding: 16px 18px; }
+  .pay-summary .amount { font-size: 32px; }
+  .pay-summary .amount .cur { font-size: 18px; }
+  .pay-summary .label { font-size: 10px; letter-spacing: 0.18em; }
+  .form-row { margin-bottom: 14px; }
+  .form-label { font-size: 10px; margin-bottom: 6px; }
+  .form-input { padding: 13px 16px; font-size: 16px; /* prevents iOS zoom on focus */ }
+  .pay-brands .brand { font-size: 9px; padding: 5px 10px; }
+  .pay-notice { font-size: 11px; padding: 10px 14px; }
+  .cal { padding: 16px; }
+  .cal-month { font-size: 20px; }
+  .cal-day { font-size: 14px; }
+  .cal-weekdays div { font-size: 9px; letter-spacing: 0.15em; }
+  .cal-nav button { width: 36px; height: 36px; }
+  .slot { padding: 12px 8px; font-size: 16px; min-height: 44px; }
+  .pick-summary { padding: 12px 18px; }
+  .pick-summary .v { font-size: 16px; }
+  .success-detail { padding: 14px 18px; margin: 10px 0; }
+  .success-detail .v { font-size: 18px; }
+  .success-mark { width: 68px; height: 68px; margin-bottom: 20px; }
+  .success-mark svg { width: 36px; height: 36px; }
+  .modal-close { width: 34px; height: 34px; top: 14px; right: 14px; }
+}
+
+/* Very narrow phones (iPhone SE 1st gen etc.) */
+@media (max-width: 380px) {
+  .nav { padding: 8px 8px 8px 16px; }
+  .nav .logo { font-size: 15px; letter-spacing: 0.18em; }
+  .nav-cta { padding: 9px 11px; font-size: 9px; letter-spacing: 0.14em; }
+  .lang-toggle button { padding: 7px 8px; font-size: 10px; }
+  .nav-menu-btn { width: 36px; height: 36px; }
+  .hero h1 { font-size: 46px; }
+  .hero p { font-size: 16px; }
+  .service-hero h1 { font-size: 40px; }
+  .service-hero .price-row .num { font-size: 60px; }
+  .service-hero .price-row .num-old { font-size: 22px; }
+  .form-row.row-split { grid-template-columns: 1fr; gap: 14px; }
+  .pack-price .num { font-size: 46px; }
+  .service-card h3 { font-size: 26px; }
+  .modal-body { padding: 40px 16px 24px; }
+}
+
+/* Larger tap targets for hover-less (touch) devices */
+@media (hover: none) and (pointer: coarse) {
+  .btn, .nav-cta, .lang-toggle button { min-height: 40px; }
+  .related-link, .service-card { min-height: 44px; }
+  .modal-close { min-width: 40px; min-height: 40px; }
+  .cal-nav button { min-width: 40px; min-height: 40px; }
+  .cal-day { min-height: 40px; }
 }

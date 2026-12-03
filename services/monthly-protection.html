@@ -7,6 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Inter:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="../styles.css">
+<script src="../i18n.js"></script>
 </head>
 <body>
 
@@ -21,116 +22,161 @@
     <nav class="nav">
       <a href="../index.html" class="logo">VELT PRIVATE</a>
       <ul class="nav-links">
-        <li><a href="../index.html#services">All services</a></li>
-        <li><a href="consultation.html">Consultation</a></li>
+        <li><a href="../index.html#services"><span lang="en">All services</span><span lang="ro">Toate serviciile</span></a></li>
+        <li><a href="consultation.html"><span lang="en">Consultation</span><span lang="ro">Consultație</span></a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
-      <button type="button" class="nav-cta" data-open-booking data-plan="Monthly Protection" data-price="299" data-flow="package">Activate</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="lang-toggle" data-lang-toggle>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="ro">RO</button>
+        </div>
+        <button type="button" class="nav-cta" data-open-booking data-plan="Monthly Protection" data-price="299" data-flow="package">
+          <span lang="en">Activate</span><span lang="ro">Activează</span>
+        </button>
+      </div>
     </nav>
   </div>
 
   <section class="service-hero">
     <div class="breadcrumb">
-      <a href="../index.html">Home</a>
+      <a href="../index.html"><span lang="en">Home</span><span lang="ro">Acasă</span></a>
       <span class="sep">›</span>
-      <a href="../index.html#services">Services</a>
+      <a href="../index.html#services"><span lang="en">Services</span><span lang="ro">Servicii</span></a>
       <span class="sep">›</span>
-      <span class="here">Monthly Protection</span>
+      <span class="here"><span lang="en">Monthly Protection</span><span lang="ro">Protecție lunară</span></span>
     </div>
 
-    <div class="tier-chip">V · Ongoing</div>
-    <h1><span class="grad">Monthly</span> protection.</h1>
-    <p class="lead">30 days of continuous monitoring for an active Instagram account. If a block, restriction or disable occurs during the period, recovery is included — at no additional cost.</p>
+    <div class="tier-chip">V · <span lang="en">Ongoing</span><span lang="ro">Continuu</span></div>
+    <h1>
+      <span lang="en"><span class="grad">Monthly</span> protection.</span>
+      <span lang="ro">Protecție <span class="grad">lunară</span>.</span>
+    </h1>
+    <p class="lead">
+      <span lang="en">30 days of continuous monitoring for an active Instagram account. If a block, restriction or disable occurs during the period, recovery is included — at no additional cost.</span>
+      <span lang="ro">30 de zile de monitorizare continuă pentru un cont Instagram activ. Dacă survine o blocare, restricție sau dezactivare în această perioadă, recuperarea este inclusă — fără cost suplimentar.</span>
+    </p>
 
     <div class="price-row">
       <span class="cur">€</span>
       <span class="num">299</span>
-      <span class="unit">per month</span>
+      <span class="unit"><span lang="en">per month</span><span lang="ro">pe lună</span></span>
     </div>
 
     <div class="cta-row">
-      <button type="button" class="btn primary" data-open-booking data-plan="Monthly Protection" data-price="299" data-flow="package">Activate protection <span class="arrow">→</span></button>
-      <a href="../index.html#services" class="btn ghost">Browse services</a>
+      <button type="button" class="btn primary" data-open-booking data-plan="Monthly Protection" data-price="299" data-flow="package">
+        <span lang="en">Activate protection</span><span lang="ro">Activează protecția</span>
+        <span class="arrow">→</span>
+      </button>
+      <a href="../index.html#services" class="btn ghost">
+        <span lang="en">Browse services</span><span lang="ro">Vezi serviciile</span>
+      </a>
     </div>
   </section>
 
   <section class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">What's included</div>
-      <h2>Monitored, <span class="grad">covered</span>.</h2>
-      <p>Not just an insurance plan — an active monitoring service with the team ready to intervene the moment a signal appears.</p>
+      <div class="sec-tag"><span lang="en">What's included</span><span lang="ro">Ce include</span></div>
+      <h2>
+        <span lang="en">Monitored, <span class="grad">covered</span>.</span>
+        <span lang="ro">Monitorizat, <span class="grad">acoperit</span>.</span>
+      </h2>
+      <p>
+        <span lang="en">Not just an insurance plan — an active monitoring service with the team ready to intervene the moment a signal appears.</span>
+        <span lang="ro">Nu doar un plan de asigurare — un serviciu activ de monitorizare, cu echipa pregătită să intervină în momentul în care apare un semnal.</span>
+      </p>
     </div>
     <ul class="included-list reveal-stagger">
-      <li>Continuous monitoring of account health and public signals</li>
-      <li>Alerts for login attempts, suspicious device activity and policy flags</li>
-      <li>Quarterly security review — 2FA, email, connected apps, session audit</li>
-      <li>Recovery included at no extra cost if the account is blocked or disabled</li>
-      <li>Priority intake during the protection period — no queue, no waiting</li>
-      <li>Monthly written status report with observations and recommendations</li>
-      <li>Direct contact for urgent incidents during business hours</li>
+      <li><span lang="en">Continuous monitoring of account health and public signals</span><span lang="ro">Monitorizare continuă a stării contului și a semnalelor publice</span></li>
+      <li><span lang="en">Alerts for login attempts, suspicious device activity and policy flags</span><span lang="ro">Alerte pentru tentative de login, activitate suspectă de dispozitiv și semnalări de politică</span></li>
+      <li><span lang="en">Quarterly security review — 2FA, email, connected apps, session audit</span><span lang="ro">Review trimestrial de securitate — 2FA, email, aplicații conectate, audit sesiuni</span></li>
+      <li><span lang="en">Recovery included at no extra cost if the account is blocked or disabled</span><span lang="ro">Recuperare inclusă fără cost suplimentar dacă contul este blocat sau dezactivat</span></li>
+      <li><span lang="en">Priority intake during the protection period — no queue, no waiting</span><span lang="ro">Intake prioritar în perioada de protecție — fără coadă, fără așteptare</span></li>
+      <li><span lang="en">Monthly written status report with observations and recommendations</span><span lang="ro">Raport lunar scris de status cu observații și recomandări</span></li>
+      <li><span lang="en">Direct contact for urgent incidents during business hours</span><span lang="ro">Contact direct pentru incidente urgente în timpul programului de lucru</span></li>
     </ul>
   </section>
 
   <section class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">Who this is for</div>
-      <h2>Active accounts with <span class="grad">real stakes</span>.</h2>
+      <div class="sec-tag"><span lang="en">Who this is for</span><span lang="ro">Pentru cine este</span></div>
+      <h2>
+        <span lang="en">Active accounts with <span class="grad">real stakes</span>.</span>
+        <span lang="ro">Conturi active cu <span class="grad">mize reale</span>.</span>
+      </h2>
     </div>
     <div class="process reveal-stagger">
       <div class="process-step">
         <span class="num">01</span>
-        <h4>Public figures</h4>
-        <p>Audiences above 10k that need to post consistently and cannot afford silent downtime.</p>
+        <h4><span lang="en">Public figures</span><span lang="ro">Personalități publice</span></h4>
+        <p><span lang="en">Audiences above 10k that need to post consistently and cannot afford silent downtime.</span><span lang="ro">Audiențe de peste 10k care au nevoie să posteze constant și nu își pot permite un downtime silențios.</span></p>
       </div>
       <div class="process-step">
         <span class="num">02</span>
-        <h4>Businesses</h4>
-        <p>Accounts that drive leads, bookings or sales where even a 72-hour block costs real money.</p>
+        <h4><span lang="en">Businesses</span><span lang="ro">Business-uri</span></h4>
+        <p><span lang="en">Accounts that drive leads, bookings or sales where even a 72-hour block costs real money.</span><span lang="ro">Conturi care generează lead-uri, rezervări sau vânzări, unde chiar și o blocare de 72 de ore înseamnă bani pierduți.</span></p>
       </div>
       <div class="process-step">
         <span class="num">03</span>
-        <h4>Recovered accounts</h4>
-        <p>Accounts just reactivated, where a second strike could mean permanent loss. Hardening phase.</p>
+        <h4><span lang="en">Recovered accounts</span><span lang="ro">Conturi recuperate</span></h4>
+        <p><span lang="en">Accounts just reactivated, where a second strike could mean permanent loss. Hardening phase.</span><span lang="ro">Conturi tocmai reactivate, unde un al doilea strike ar putea însemna pierdere permanentă. Faza de securizare.</span></p>
       </div>
       <div class="process-step">
         <span class="num">04</span>
-        <h4>High-sensitivity niches</h4>
-        <p>Content categories that frequently trigger platform reviews — fitness, wellness, finance, adult-adjacent.</p>
+        <h4><span lang="en">High-sensitivity niches</span><span lang="ro">Nișe cu sensibilitate ridicată</span></h4>
+        <p><span lang="en">Content categories that frequently trigger platform reviews — fitness, wellness, finance, adult-adjacent.</span><span lang="ro">Categorii de conținut care declanșează frecvent review-uri de platformă — fitness, wellness, finanțe, adult-adjacent.</span></p>
       </div>
     </div>
   </section>
 
   <section class="reveal">
     <div class="cta-band">
-      <h2>Proactive, <span class="grad">not reactive</span>.</h2>
-      <p>Billed monthly, cancel any time. Recovery is only included if the account is active and compliant at the start of the protection period — the initial security review catches anything that would void that condition.</p>
+      <h2>
+        <span lang="en">Proactive, <span class="grad">not reactive</span>.</span>
+        <span lang="ro">Proactiv, <span class="grad">nu reactiv</span>.</span>
+      </h2>
+      <p>
+        <span lang="en">Billed monthly, cancel any time. Recovery is only included if the account is active and compliant at the start of the protection period — the initial security review catches anything that would void that condition.</span>
+        <span lang="ro">Facturat lunar, anulezi oricând. Recuperarea este inclusă doar dacă contul este activ și conform la începutul perioadei de protecție — review-ul inițial de securitate prinde orice ar invalida această condiție.</span>
+      </p>
       <div class="cta-row">
-        <button type="button" class="btn primary" data-open-booking data-plan="Monthly Protection" data-price="299" data-flow="package">Activate protection <span class="arrow">→</span></button>
-        <button type="button" class="btn ghost" data-open-booking>Talk first (€59)</button>
+        <button type="button" class="btn primary" data-open-booking data-plan="Monthly Protection" data-price="299" data-flow="package">
+          <span lang="en">Activate protection</span><span lang="ro">Activează protecția</span>
+          <span class="arrow">→</span>
+        </button>
+        <button type="button" class="btn ghost" data-open-booking>
+          <span lang="en">Talk first (€59)</span><span lang="ro">Hai să vorbim întâi (€59)</span>
+        </button>
       </div>
     </div>
   </section>
 
   <section class="reveal">
     <div class="sec-head">
-      <div class="sec-tag">Related</div>
-      <h2>Other <span class="grad">services</span></h2>
+      <div class="sec-tag"><span lang="en">Related</span><span lang="ro">Conexe</span></div>
+      <h2><span lang="en">Other <span class="grad">services</span></span><span lang="ro">Alte <span class="grad">servicii</span></span></h2>
     </div>
     <div class="related-services">
       <a class="related-link" href="standard.html"><span class="name">Standard · €1 799</span><span class="arrow">→</span></a>
       <a class="related-link" href="advanced.html"><span class="name">Advanced · €2 899</span><span class="arrow">→</span></a>
       <a class="related-link" href="exclusive.html"><span class="name">Exclusive · €4 450</span><span class="arrow">→</span></a>
-      <a class="related-link" href="consultation.html"><span class="name">Consultation · €59</span><span class="arrow">→</span></a>
+      <a class="related-link" href="consultation.html"><span class="name"><span lang="en">Consultation</span><span lang="ro">Consultație</span> · €59</span><span class="arrow">→</span></a>
     </div>
   </section>
 
   <section id="contact" class="reveal">
     <div class="contact-glass">
-      <h2>A single <span class="grad">point of contact</span>.<br>Reply within 24 hours.</h2>
-      <p class="lead">Direct access to the team through our official channels. No agents, no intermediaries, no communication through third parties.</p>
+      <h2>
+        <span lang="en">A single <span class="grad">point of contact</span>.<br>Reply within 24 hours.</span>
+        <span lang="ro">Un singur <span class="grad">punct de contact</span>.<br>Răspuns în 24 de ore.</span>
+      </h2>
+      <p class="lead">
+        <span lang="en">Direct access to the team through our official channels. No agents, no intermediaries, no communication through third parties.</span>
+        <span lang="ro">Acces direct la echipă prin canalele noastre oficiale. Fără agenți, fără intermediari, fără comunicare prin terți.</span>
+      </p>
       <div class="contact-cards">
         <a class="contact-card" href="mailto:velt_exclusive@yahoo.com">
-          <div class="lbl">Private email</div>
+          <div class="lbl"><span lang="en">Private email</span><span lang="ro">Email privat</span></div>
           <div class="val">velt_exclusive<br>@yahoo.com</div>
         </a>
         <a class="contact-card" href="https://www.instagram.com/velt_private" target="_blank" rel="noopener">
@@ -143,7 +189,10 @@
 
   <footer>
     <div class="logo-s">VELT PRIVATE</div>
-    <div class="meta">© 2026 · Discretion guaranteed · All rights reserved</div>
+    <div class="meta">
+      <span lang="en">© 2026 · Discretion guaranteed · All rights reserved</span>
+      <span lang="ro">© 2026 · Discreție garantată · Toate drepturile rezervate</span>
+    </div>
   </footer>
 </div>
 
