@@ -176,6 +176,8 @@ body::before {
   animation: shimmerGrad 8s linear infinite;
   text-decoration: none;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .nav-links {
   display: flex;
@@ -225,7 +227,7 @@ body::before {
   font-family: var(--font-body);
 }
 .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 30px -10px rgba(201,169,97,0.6); }
-@media (max-width: 720px) { .nav-links { display: none; } }
+@media (max-width: 860px) { .nav-links { display: none; } }
 
 /* Language toggle */
 html[lang="en"] [lang="ro"],
@@ -1426,8 +1428,8 @@ footer .meta {
   .section-head, .sec-head { margin-bottom: 40px; }
 }
 
-/* Mobile: hamburger + compact nav */
-@media (max-width: 720px) {
+/* Tablet + mobile: hamburger + compact nav */
+@media (max-width: 860px) {
   .nav-menu-btn { display: inline-flex; }
   .nav {
     position: relative;
@@ -1467,6 +1469,8 @@ footer .meta {
     width: 100%;
     color: var(--ink);
     padding: 4px 0;
+    white-space: normal;
+    line-height: 1.4;
   }
   .nav-links.open a::after { display: none; }
   .lang-toggle button { padding: 8px 11px; font-size: 11px; }
@@ -1626,7 +1630,7 @@ footer .meta {
 }
 .lang-toggle { flex-shrink: 0; }
 
-@media (max-width: 720px) {
+@media (max-width: 860px) {
   .nav {
     gap: 8px;
     padding: 8px 10px 8px 16px;
@@ -1644,7 +1648,7 @@ footer .meta {
   .nav-cta {
     flex-shrink: 1;
     min-width: 0;
-    max-width: 150px;
+    max-width: 160px;
     overflow: hidden;
     text-overflow: ellipsis;
     padding: 10px 14px;
@@ -1679,7 +1683,7 @@ footer .meta {
 }
 
 /* Mobile drawer button styling (long RO labels) */
-@media (max-width: 720px) {
+@media (max-width: 860px) {
   .nav-links.open a {
     white-space: normal;
     line-height: 1.4;
