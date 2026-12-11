@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Velt Private — Minimal Studies</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@200;300;400;500&display=swap">
+
+<style>
+  :root {
+    --bg: #080606;
+    --panel: #0b0806;
+    --panel-hi: #100c08;
+    --panel-border: rgba(201, 169, 97, 0.1);
+    --rule: rgba(201, 169, 97, 0.14);
+    --ink: #f3ecda;
+    --ink-muted: #8a816d;
+    --ink-faint: #4a4432;
+    --gold: #c9a961;
+    --gold-hi: #efd58a;
+    --gold-lo: #8b6f30;
+    --cream: #f5efdf;
+    --ink-print: #2a241a;
+    --font-display: 'Italiana', 'Times New Roman', serif;
+    --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100%;
+    padding-block: 96px;
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+  }
+
+  .wrap { max-width: 880px; margin: 0 auto; }
+
+  /* HERO — deliberately quiet */
+  .hero { text-align: center; margin-bottom: 128px; }
+  .hero .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 36px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(36px, 6vw, 52px);
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
+  .hero p {
+    max-width: 480px;
+    margin: 0 auto;
+    color: var(--ink-muted);
+    font-size: 14px;
+    font-weight: 300;
+  }
+
+  /* STUDIES — simpler panel, more air */
+  .studies { display: flex; flex-direction: column; gap: 96px; }
+
+  .study {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .study-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .study-num {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--gold-hi);
+    letter-spacing: 0.1em;
+  }
+  .study-tag {
+    font-size: 9px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+
+  /* Dark showcase stage — no border, pure field */
+  .logo-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 32px;
+    position: relative;
+    min-height: 320px;
+    background: var(--panel);
+  }
+  .logo-stage svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Dual swatches with just a hairline divider */
+  .swatches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .swatch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 24px;
+    min-height: 180px;
+  }
+  .swatch.dark { background: #0a0806; }
+  .swatch.cream { background: var(--cream); }
+  .swatch svg { max-width: 70%; height: auto; }
+
+  /* Meta — restrained */
+  .study-meta {
+    padding-top: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .study-meta h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 26px;
+    margin: 0 0 6px;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+  }
+  .study-meta p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .meta-note {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  @media (max-width: 640px) {
+    body { padding-block: 56px; }
+    .hero { margin-bottom: 80px; }
+    .studies { gap: 72px; }
+    .logo-stage { padding: 72px 20px; min-height: 240px; }
+    .swatches { grid-template-columns: 1fr; }
+    .swatch { padding: 44px 16px; min-height: 140px; }
+    .study-meta { grid-template-columns: 1fr; gap: 24px; }
+  }
+
+  .foot {
+    margin-top: 128px;
+    padding-top: 40px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    font-weight: 300;
+  }
+  .foot .mark {
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 0.36em;
+    color: var(--gold-hi);
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Minimal Studies · 11 – 15</div>
+    <h1>Less. Said clearly.</h1>
+    <p>Pure typography. No frames, no ornaments, one tone of gold. Each study holds up at any size, from a letterhead to a 32-pixel favicon.</p>
+  </header>
+
+  <section class="studies">
+
+    <!-- ========== 11 · THE PERIOD ========== -->
+    <article class="study">
+      <div class="study-head">
+        <div class="study-num">11</div>
+        <div class="study-tag">The Period</div>
+      </div>
+      <div class="logo-stage">
+        <svg viewBox="0 0 520 200" width="400" aria-label="Velt Private — The Period">
+          <text x="260" y="140" text-anchor="middle" font-family="Italiana, serif" font-size="140" fill="#c9a961" letter-spacing="10">VELT.</text>
+        </svg>
+      </div>
+      <div class="swatches">
+        <div class="swatch dark">
+          <svg viewBox="0 0 520 200" width="260" aria-hidden="true">
+            <text x="260" y="140" text-anchor="middle" font-family="Italiana, serif" font-size="140" fill="#c9a961" letter-spacing="10">VELT.</text>
+          </svg>
+        </div>
+        <div class="swatch cream">
+          <svg viewBox="0 0 520 200" width="260" aria-hidden="true">
+            <text x="260" y="140" text-anchor="middle" font-family="Italiana, serif" font-size="140" fill="#2a241a" letter-spacing="10">VELT.</text>
+          </svg>
+        </div>
+      </div>
+      <div class="study-meta">
+        <h2>The Period</h2>
+        <div>
+          <p>One word, one punctuation mark, and absolutely nothing else. The period does all the work — it closes the statement and tells the reader the brand is confident enough not to explain itself.</p>
+          <div class="meta-note" style="margin-top:14px;">Reference · Aesop, Byredo</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========== 12 · THE SPACED ========== -->
+    <article class="study">
+      <div class="study-head">
+        <div class="study-num">12</div>
+        <div class="study-tag">The Spaced</div>
+      </div>
+      <div class="logo-stage">
+        <svg viewBox="0 0 640 200" width="520" aria-label="Velt Private — The Spaced">
+          <text x="320" y="130" text-anchor="middle" font-family="Italiana, serif" font-size="88" fill="#c9a961" letter-spacing="54">VELT</text>
+        </svg>
+      </div>
+      <div class="swatches">
+        <div class="swatch dark">
+          <svg viewBox="0 0 640 200" width="320" aria-hidden="true">
+            <text x="320" y="130" text-anchor="middle" font-family="Italiana, serif" font-size="88" fill="#c9a961" letter-spacing="54">VELT</text>
+          </svg>
+        </div>
+        <div class="swatch cream">
+          <svg viewBox="0 0 640 200" width="320" aria-hidden="true">
+            <text x="320" y="130" text-anchor="middle" font-family="Italiana, serif" font-size="88" fill="#2a241a" letter-spacing="54">VELT</text>
+          </svg>
+        </div>
+      </div>
+      <div class="study-meta">
+        <h2>The Spaced</h2>
+        <div>
+          <p>Four letters, enormous breathing room. At this tracking the name reads as architecture rather than a word — each letter holds its own space, and the composition anchors a header line across a full page.</p>
+          <div class="meta-note" style="margin-top:14px;">Reference · Celine, Loro Piana</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========== 13 · THE MONOLITH ========== -->
+    <article class="study">
+      <div class="study-head">
+        <div class="study-num">13</div>
+        <div class="study-tag">The Monolith</div>
+      </div>
+      <div class="logo-stage">
+        <svg viewBox="0 0 400 340" width="240" aria-label="Velt Private — The Monolith">
+          <text x="200" y="260" text-anchor="middle" font-family="Italiana, serif" font-size="320" fill="#c9a961">V</text>
+          <text x="200" y="310" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" letter-spacing="12" fill="#8a816d" font-weight="300">VELT PRIVATE</text>
+        </svg>
+      </div>
+      <div class="swatches">
+        <div class="swatch dark">
+          <svg viewBox="0 0 400 340" width="150" aria-hidden="true">
+            <text x="200" y="260" text-anchor="middle" font-family="Italiana, serif" font-size="320" fill="#c9a961">V</text>
+            <text x="200" y="310" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" letter-spacing="12" fill="#8a816d">VELT PRIVATE</text>
+          </svg>
+        </div>
+        <div class="swatch cream">
+          <svg viewBox="0 0 400 340" width="150" aria-hidden="true">
+            <text x="200" y="260" text-anchor="middle" font-family="Italiana, serif" font-size="320" fill="#2a241a">V</text>
+            <text x="200" y="310" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" letter-spacing="12" fill="#6a541e">VELT PRIVATE</text>
+          </svg>
+        </div>
+      </div>
+      <div class="study-meta">
+        <h2>The Monolith</h2>
+        <div>
+          <p>One letter, oversized, with the wordmark whispered beneath. The V is the whole brand; everything else is a footnote. Works at any size — enormous on a wall, legible as an inch-wide stamp.</p>
+          <div class="meta-note" style="margin-top:14px;">Reference · F by Fendi, YSL cassandre</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========== 14 · THE STACK ========== -->
+    <article class="study">
+      <div class="study-head">
+        <div class="study-num">14</div>
+        <div class="study-tag">The Stack</div>
+      </div>
+      <div class="logo-stage">
+        <svg viewBox="0 0 520 240" width="400" aria-label="Velt Private — The Stack">
+          <text x="260" y="98" text-anchor="middle" font-family="Italiana, serif" font-size="68" fill="#c9a961" letter-spacing="18">VELT</text>
+          <text x="260" y="168" text-anchor="middle" font-family="Italiana, serif" font-size="68" fill="#c9a961" letter-spacing="18">PRIVATE</text>
+        </svg>
+      </div>
+      <div class="swatches">
+        <div class="swatch dark">
+          <svg viewBox="0 0 520 240" width="260" aria-hidden="true">
+            <text x="260" y="98" text-anchor="middle" font-family="Italiana, serif" font-size="68" fill="#c9a961" letter-spacing="18">VELT</text>
+            <text x="260" y="168" text-anchor="middle" font-family="Italiana, serif" font-size="68" fill="#c9a961" letter-spacing="18">PRIVATE</text>
+          </svg>
+        </div>
+        <div class="swatch cream">
+          <svg viewBox="0 0 520 240" width="260" aria-hidden="true">
+            <text x="260" y="98" text-anchor="middle" font-family="Italiana, serif" font-size="68" fill="#2a241a" letter-spacing="18">VELT</text>
+            <text x="260" y="168" text-anchor="middle" font-family="Italiana, serif" font-size="68" fill="#2a241a" letter-spacing="18">PRIVATE</text>
+          </svg>
+        </div>
+      </div>
+      <div class="study-meta">
+        <h2>The Stack</h2>
+        <div>
+          <p>Both words set at equal size, equal weight, stacked. No hierarchy between them — Velt and Private read as one unit. Most restrained possible way to say two words. Scales from envelope to building facade.</p>
+          <div class="meta-note" style="margin-top:14px;">Reference · Balenciaga, Jil Sander</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========== 15 · THE RULE ========== -->
+    <article class="study">
+      <div class="study-head">
+        <div class="study-num">15</div>
+        <div class="study-tag">The Rule</div>
+      </div>
+      <div class="logo-stage">
+        <svg viewBox="0 0 520 220" width="420" aria-label="Velt Private — The Rule">
+          <text x="260" y="98" text-anchor="middle" font-family="Italiana, serif" font-size="96" fill="#c9a961" letter-spacing="14">VELT</text>
+          <line x1="200" y1="124" x2="320" y2="124" stroke="#c9a961" stroke-width="0.4"/>
+          <text x="260" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" letter-spacing="14" fill="#8a816d" font-weight="300">PRIVATE</text>
+        </svg>
+      </div>
+      <div class="swatches">
+        <div class="swatch dark">
+          <svg viewBox="0 0 520 220" width="280" aria-hidden="true">
+            <text x="260" y="98" text-anchor="middle" font-family="Italiana, serif" font-size="96" fill="#c9a961" letter-spacing="14">VELT</text>
+            <line x1="200" y1="124" x2="320" y2="124" stroke="#c9a961" stroke-width="0.4"/>
+            <text x="260" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" letter-spacing="14" fill="#8a816d" font-weight="300">PRIVATE</text>
+          </svg>
+        </div>
+        <div class="swatch cream">
+          <svg viewBox="0 0 520 220" width="280" aria-hidden="true">
+            <text x="260" y="98" text-anchor="middle" font-family="Italiana, serif" font-size="96" fill="#2a241a" letter-spacing="14">VELT</text>
+            <line x1="200" y1="124" x2="320" y2="124" stroke="#8b6f30" stroke-width="0.4"/>
+            <text x="260" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" letter-spacing="14" fill="#6a541e" font-weight="300">PRIVATE</text>
+          </svg>
+        </div>
+      </div>
+      <div class="study-meta">
+        <h2>The Rule</h2>
+        <div>
+          <p>Serif on top, hairline rule, sans beneath. Classical masthead construction, pared back to its essentials. The two type families and the single line are the only three elements on the page.</p>
+          <div class="meta-note" style="margin-top:14px;">Reference · The New Yorker, Tom Ford</div>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <footer class="foot">
+    <div class="mark">VELT PRIVATE</div>
+    <div>Studies 11 – 15. Minimal set.</div>
+  </footer>
+
+</div>
+
+</body>
+</html>

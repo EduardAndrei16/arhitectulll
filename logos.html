@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Velt Private — Logo Studies</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap">
+
+<style>
+  /* Dark-first luxury presentation; single-theme deliberately — logos shown against the brand's own stage */
+  :root {
+    --bg: #050404;
+    --bg-2: #0a0806;
+    --panel: #0e0b07;
+    --panel-hi: #141009;
+    --panel-border: rgba(201, 169, 97, 0.14);
+    --panel-border-hi: rgba(201, 169, 97, 0.32);
+    --ink: #f3ecda;
+    --ink-muted: #9a917d;
+    --ink-faint: #534a35;
+    --gold-1: #8b6f30;
+    --gold-2: #c9a961;
+    --gold-3: #efd58a;
+    --gold-4: #ffe9b8;
+    --cream: #f5efdf;
+    --font-display: 'Italiana', 'Times New Roman', serif;
+    --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(201,169,97,0.08), transparent 55%),
+      radial-gradient(ellipse at 110% 20%, rgba(139,111,48,0.06), transparent 50%),
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100%;
+    padding-block: 72px;
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+  }
+
+  .wrap { max-width: 920px; margin: 0 auto; }
+
+  /* ========== HERO ========== */
+  .hero { text-align: center; margin-bottom: 96px; }
+  .hero .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold-3);
+    margin-bottom: 28px;
+  }
+  .hero .eyebrow::before,
+  .hero .eyebrow::after {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: var(--gold-3);
+    opacity: 0.5;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(42px, 7vw, 68px);
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-3) 50%, var(--gold-1) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p {
+    max-width: 560px;
+    margin: 0 auto;
+    color: var(--ink-muted);
+    font-size: 15px;
+  }
+
+  /* ========== STUDY PANEL ========== */
+  .studies { display: flex; flex-direction: column; gap: 56px; }
+
+  .study {
+    background: linear-gradient(180deg, var(--panel-hi), var(--panel));
+    border: 1px solid var(--panel-border);
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+  }
+  .study::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% -20%, rgba(201,169,97,0.08), transparent 55%);
+    pointer-events: none;
+  }
+  .study-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 28px 0;
+    position: relative;
+  }
+  .study-num {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--gold-3);
+    letter-spacing: 0.08em;
+  }
+  .study-tag {
+    font-size: 10px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding: 6px 12px;
+    border: 1px solid var(--panel-border);
+    border-radius: 100px;
+  }
+
+  /* Dark showcase stage */
+  .logo-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 72px 32px;
+    position: relative;
+    min-height: 260px;
+  }
+  .logo-stage svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Dual swatches (dark + cream) */
+  .swatches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--panel-border);
+    border-top: 1px solid var(--panel-border);
+    border-bottom: 1px solid var(--panel-border);
+  }
+  .swatch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 16px;
+    min-height: 140px;
+  }
+  .swatch.dark { background: #0a0806; }
+  .swatch.cream { background: var(--cream); }
+  .swatch svg { max-width: 75%; height: auto; }
+
+  /* Meta */
+  .study-meta { padding: 28px 28px 32px; position: relative; }
+  .study-meta h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 28px;
+    margin: 0 0 8px;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+  }
+  .study-meta p {
+    margin: 0 0 18px;
+    color: var(--ink-muted);
+    font-size: 14px;
+    max-width: 540px;
+  }
+  .use-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .use-chips span {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-3);
+    padding: 5px 11px;
+    border: 1px solid rgba(201,169,97,0.28);
+    border-radius: 100px;
+    background: rgba(201,169,97,0.05);
+  }
+
+  /* ========== FOOTER ========== */
+  .foot {
+    margin-top: 80px;
+    padding-top: 44px;
+    border-top: 1px solid var(--panel-border);
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .foot .mark {
+    font-family: var(--font-display);
+    font-size: 18px;
+    letter-spacing: 0.3em;
+    color: var(--gold-3);
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 640px) {
+    body { padding-block: 44px; }
+    .hero { margin-bottom: 64px; }
+    .studies { gap: 36px; }
+    .logo-stage { padding: 48px 20px; min-height: 220px; }
+    .swatches { grid-template-columns: 1fr; }
+    .swatch { padding: 28px 16px; min-height: 120px; }
+    .study-head, .study-meta { padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Velt Private · Identity Studies</div>
+    <h1>Five directions for the <span class="grad">brand mark</span>.</h1>
+    <p>Each is a different reading of the same name — a monogram, a wordmark, a crest, a deco mark and a signet. Pick one and we refine from there.</p>
+  </header>
+
+  <section class="studies">
+
+    <!-- ========== 01 · THE MONOGRAM ========== -->
+    <article class="study">
+      <div class="study-head">
+        <div class="study-num">01</div>
+        <div class="study-tag">Monogram</div>
+      </div>
+      <div class="logo-stage">
+        <svg viewBox="0 0 280 280" width="220" aria-label="Velt Private — Monogram">
+          <defs>
+            <linearGradient id="g1a" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8b6f30"/>
+              <stop offset="35%" stop-color="#efd58a"/>
+              <stop offset="55%" stop-color="#ffe9b8"/>
+              <stop offset="75%" stop-color="#efd58a"/>
+              <stop offset="100%" stop-color="#8b6f30"/>
+            </linearGradient>
+          </defs>
+          <circle cx="140" cy="140" r="108" fill="none" stroke="url(#g1a)" stroke-width="1.2"/>
+          <circle cx="140" cy="140" r="98" fill="none" stroke="url(#g1a)" stroke-width="0.4" opacity="0.5"/>
+          <text x="140" y="178" text-anchor="middle" font-family="Italiana, serif" font-size="150" fill="url(#g1a)" letter-spacing="0">V</text>
+          <line x1="98" y1="205" x2="182" y2="205" stroke="url(#g1a)" stroke-width="0.5"/>
+          <text x="140" y="222" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" letter-spacing="5" fill="#c9a961" font-weight="500">VELT PRIVATE</text>
+        </svg>
+      </div>
+      <div class="swatches">
+        <div class="swatch dark">
+          <svg viewBox="0 0 280 280" width="150" aria-hidden="true">
+            <use href="#_logo1" />
+          </svg>
+          <svg viewBox="0 0 280 280" width="150" style="display:none">
+            <symbol id="_logo1" viewBox="0 0 280 280">
+              <circle cx="140" cy="140" r="108" fill="none" stroke="url(#g1a)" stroke-width="1.2"/>
+              <circle cx="140" cy="140" r="98" fill="none" stroke="url(#g1a)" stroke-width="0.4" opacity="0.5"/>
+              <text x="140" y="178" text-anchor="middle" font-family="Italiana, serif" font-size="150" fill="url(#g1a)">V</text>
+              <line x1="98" y1="205" x2="182" y2="205" stroke="url(#g1a)" stroke-width="0.5"/>
+              <text x="140" y="222" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" letter-spacing="5" fill="#c9a961" font-weight="500">VELT PRIVATE</text>
+            </symbol>
+          </svg>
+        </div>
+        <div class="swatch cream">
+          <svg viewBox="0 0 280 280" width="150" aria-hidden="true">
+            <circle cx="140" cy="140" r="108" fill="none" stroke="#8b6f30" stroke-width="1.2"/>
+            <circle cx="140" cy="140" r="98" fill="none" stroke="#8b6f30" stroke-width="0.4" opacity="0.4"/>
+            <text x="140" y="178" text-anchor="middle" font-family="Italiana, serif" font-size="150" fill="#6a541e">V</text>
+            <line x1="98" y1="205" x2="182" y2="205" stroke="#8b6f30" stroke-width="0.5"/>
+            <text x="140" y="222" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" letter-spacing="5" fill="#6a541e" font-weight="500">VELT PRIVATE</text>
+          </svg>
+        </div>
+      </div>
+      <div class="study-meta">
+        <h2>The Monogram</h2>
+        <p>A classical V inside a thin gold frame, with the wordmark set small beneath. Reads timeless and reserved — the mark of choice when the logo doubles as a wax seal, a favicon or an app badge.</p>
+        <div class="use-chips">
+          <span>Icon</span>
+          <span>App badge</span>
+          <span>Wax seal</span>
+          <span>Profile mark</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========== 02 · THE WORDMARK ========== -->
+    <article class="study">
+      <div class="study-head">
+        <div class="study-num">02</div>
+        <div class="study-tag">Wordmark</div>
+      </div>
+      <div class="logo-stage">
+        <svg viewBox="0 0 520 220" width="420" aria-label="Velt Private — Wordmark">
+          <defs>
+            <linearGradient id="g2a" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#8b6f30"/>
+              <stop offset="50%" stop-color="#efd58a"/>
+              <stop offset="100%" stop-color="#8b6f30"/>
+            </linearGradient>
+          </defs>
+          <text x="260" y="118" text-anchor="middle" font-family="Italiana, serif" font-size="108" fill="url(#g2a)" letter-spacing="14">VELT</text>
+          <line x1="150" y1="148" x2="370" y2="148" stroke="url(#g2a)" stroke-width="0.6"/>
+          <circle cx="260" cy="148" r="2.5" fill="#efd58a"/>
+          <text x="260" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" letter-spacing="14" fill="#c9a961" font-weight="400">PRIVATE</text>
+        </svg>
+      </div>
+      <div class="swatches">
+        <div class="swatch dark">
+          <svg viewBox="0 0 520 220" width="280" aria-hidden="true">
+            <text x="260" y="118" text-anchor="middle" font-family="Italiana, serif" font-size="108" fill="url(#g2a)" letter-spacing="14">VELT</text>
+            <line x1="150" y1="148" x2="370" y2="148" stroke="url(#g2a)" stroke-width="0.6"/>
+            <circle cx="260" cy="148" r="2.5" fill="#efd58a"/>
+            <text x="260" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" letter-spacing="14" fill="#c9a961">PRIVATE</text>
+          </svg>
+        </div>
+        <div class="swatch cream">
+          <svg viewBox="0 0 520 220" width="280" aria-hidden="true">
+            <text x="260" y="118" text-anchor="middle" font-family="Italiana, serif" font-size="108" fill="#6a541e" letter-spacing="14">VELT</text>
+            <line x1="150" y1="148" x2="370" y2="148" stroke="#8b6f30" stroke-width="0.6"/>
+            <circle cx="260" cy="148" r="2.5" fill="#8b6f30"/>
+            <text x="260" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" letter-spacing="14" fill="#6a541e">PRIVATE</text>
+          </svg>
+        </div>
+      </div>
+      <div class="study-meta">
+        <h2>The Wordmark</h2>
+        <p>Pure typography. VELT set large in Italiana, PRIVATE tracked out beneath a hairline rule with a central gold point. No symbol — the name is the mark. Reads as a masthead, works beautifully on letterhead and in site navigation.</p>
+        <div class="use-chips">
+          <span>Masthead</span>
+          <span>Letterhead</span>
+          <span>Site header</span>
+          <span>Business card</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========== 03 · THE CREST ========== -->
+    <article class="study">
+      <div class="study-head">
+        <div class="study-num">03</div>
+        <div class="study-tag">Crest</div>
+      </div>
+      <div class="logo-stage">
+        <svg viewBox="0 0 260 340" width="190" aria-label="Velt Private — Crest">
+          <defs>
+            <linearGradient id="g3a" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffe9b8"/>
+              <stop offset="50%" stop-color="#c9a961"/>
+              <stop offset="100%" stop-color="#8b6f30"/>
+            </linearGradient>
+          </defs>
+          <!-- Flourish top -->
+          <path d="M 70 48 Q 100 38 130 48 Q 160 38 190 48" fill="none" stroke="url(#g3a)" stroke-width="0.8"/>
+          <circle cx="130" cy="42" r="2.2" fill="#efd58a"/>
+          <!-- Shield -->
+          <path d="M 70 70 L 190 70 L 190 180 Q 190 240 130 275 Q 70 240 70 180 Z" fill="none" stroke="url(#g3a)" stroke-width="1.4"/>
+          <path d="M 80 82 L 180 82 L 180 178 Q 180 232 130 262 Q 80 232 80 178 Z" fill="none" stroke="url(#g3a)" stroke-width="0.4" opacity="0.5"/>
+          <!-- Horizontal band -->
+          <line x1="78" y1="120" x2="182" y2="120" stroke="url(#g3a)" stroke-width="0.5"/>
+          <circle cx="130" cy="120" r="2" fill="#efd58a"/>
+          <!-- V inside -->
+          <text x="130" y="210" text-anchor="middle" font-family="Italiana, serif" font-size="110" fill="url(#g3a)">V</text>
+          <!-- Est line below -->
+          <text x="130" y="302" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" letter-spacing="5" fill="#c9a961">VELT · PRIVATE</text>
+          <text x="130" y="318" text-anchor="middle" font-family="Italiana, serif" font-size="9" letter-spacing="4" fill="#9a917d">EST · MMXXVI</text>
+        </svg>
+      </div>
+      <div class="swatches">
+        <div class="swatch dark">
+          <svg viewBox="0 0 260 340" width="130" aria-hidden="true">
+            <path d="M 70 48 Q 100 38 130 48 Q 160 38 190 48" fill="none" stroke="url(#g3a)" stroke-width="0.8"/>
+            <circle cx="130" cy="42" r="2.2" fill="#efd58a"/>
+            <path d="M 70 70 L 190 70 L 190 180 Q 190 240 130 275 Q 70 240 70 180 Z" fill="none" stroke="url(#g3a)" stroke-width="1.4"/>
+            <path d="M 80 82 L 180 82 L 180 178 Q 180 232 130 262 Q 80 232 80 178 Z" fill="none" stroke="url(#g3a)" stroke-width="0.4" opacity="0.5"/>
+            <line x1="78" y1="120" x2="182" y2="120" stroke="url(#g3a)" stroke-width="0.5"/>
+            <circle cx="130" cy="120" r="2" fill="#efd58a"/>
+            <text x="130" y="210" text-anchor="middle" font-family="Italiana, serif" font-size="110" fill="url(#g3a)">V</text>
+            <text x="130" y="302" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" letter-spacing="5" fill="#c9a961">VELT · PRIVATE</text>
+            <text x="130" y="318" text-anchor="middle" font-family="Italiana, serif" font-size="9" letter-spacing="4" fill="#9a917d">EST · MMXXVI</text>
+          </svg>
+        </div>
+        <div class="swatch cream">
+          <svg viewBox="0 0 260 340" width="130" aria-hidden="true">
+            <path d="M 70 48 Q 100 38 130 48 Q 160 38 190 48" fill="none" stroke="#8b6f30" stroke-width="0.8"/>
+            <circle cx="130" cy="42" r="2.2" fill="#8b6f30"/>
+            <path d="M 70 70 L 190 70 L 190 180 Q 190 240 130 275 Q 70 240 70 180 Z" fill="none" stroke="#6a541e" stroke-width="1.4"/>
+            <path d="M 80 82 L 180 82 L 180 178 Q 180 232 130 262 Q 80 232 80 178 Z" fill="none" stroke="#8b6f30" stroke-width="0.4" opacity="0.5"/>
+            <line x1="78" y1="120" x2="182" y2="120" stroke="#8b6f30" stroke-width="0.5"/>
+            <circle cx="130" cy="120" r="2" fill="#8b6f30"/>
+            <text x="130" y="210" text-anchor="middle" font-family="Italiana, serif" font-size="110" fill="#6a541e">V</text>
+            <text x="130" y="302" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" letter-spacing="5" fill="#6a541e">VELT · PRIVATE</text>
+            <text x="130" y="318" text-anchor="middle" font-family="Italiana, serif" font-size="9" letter-spacing="4" fill="#6a541e">EST · MMXXVI</text>
+          </svg>
+        </div>
+      </div>
+      <div class="study-meta">
+        <h2>The Crest</h2>
+        <p>A tall heraldic shield with the V centered inside, flanked by a small flourish and an engraved founding date. The most ceremonial direction — reads as a private club or a gentleman's agency.</p>
+        <div class="use-chips">
+          <span>Letterhead seal</span>
+          <span>Envelope wax</span>
+          <span>Certificate</span>
+          <span>Watermark</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========== 04 · THE DECO MARK ========== -->
+    <article class="study">
+      <div class="study-head">
+        <div class="study-num">04</div>
+        <div class="study-tag">Deco Mark</div>
+      </div>
+      <div class="logo-stage">
+        <svg viewBox="0 0 320 280" width="260" aria-label="Velt Private — Deco mark">
+          <defs>
+            <linearGradient id="g4a" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8b6f30"/>
+              <stop offset="50%" stop-color="#efd58a"/>
+              <stop offset="100%" stop-color="#8b6f30"/>
+            </linearGradient>
+          </defs>
+          <!-- Outer chevron V -->
+          <polyline points="60,70 160,220 260,70" fill="none" stroke="url(#g4a)" stroke-width="2.4" stroke-linejoin="miter"/>
+          <!-- Inner chevron V -->
+          <polyline points="92,70 160,174 228,70" fill="none" stroke="url(#g4a)" stroke-width="1.4" stroke-linejoin="miter" opacity="0.7"/>
+          <!-- Central bar -->
+          <line x1="40" y1="128" x2="280" y2="128" stroke="url(#g4a)" stroke-width="0.6"/>
+          <circle cx="40" cy="128" r="3" fill="#efd58a"/>
+          <circle cx="280" cy="128" r="3" fill="#efd58a"/>
+          <!-- Wordmark below -->
+          <text x="160" y="258" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" letter-spacing="10" fill="#c9a961" font-weight="500">VELT PRIVATE</text>
+        </svg>
+      </div>
+      <div class="swatches">
+        <div class="swatch dark">
+          <svg viewBox="0 0 320 280" width="180" aria-hidden="true">
+            <polyline points="60,70 160,220 260,70" fill="none" stroke="url(#g4a)" stroke-width="2.4"/>
+            <polyline points="92,70 160,174 228,70" fill="none" stroke="url(#g4a)" stroke-width="1.4" opacity="0.7"/>
+            <line x1="40" y1="128" x2="280" y2="128" stroke="url(#g4a)" stroke-width="0.6"/>
+            <circle cx="40" cy="128" r="3" fill="#efd58a"/>
+            <circle cx="280" cy="128" r="3" fill="#efd58a"/>
+            <text x="160" y="258" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" letter-spacing="10" fill="#c9a961">VELT PRIVATE</text>
+          </svg>
+        </div>
+        <div class="swatch cream">
+          <svg viewBox="0 0 320 280" width="180" aria-hidden="true">
+            <polyline points="60,70 160,220 260,70" fill="none" stroke="#6a541e" stroke-width="2.4"/>
+            <polyline points="92,70 160,174 228,70" fill="none" stroke="#8b6f30" stroke-width="1.4" opacity="0.7"/>
+            <line x1="40" y1="128" x2="280" y2="128" stroke="#8b6f30" stroke-width="0.6"/>
+            <circle cx="40" cy="128" r="3" fill="#8b6f30"/>
+            <circle cx="280" cy="128" r="3" fill="#8b6f30"/>
+            <text x="160" y="258" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" letter-spacing="10" fill="#6a541e">VELT PRIVATE</text>
+          </svg>
+        </div>
+      </div>
+      <div class="study-meta">
+        <h2>The Deco Mark</h2>
+        <p>A geometric V built from two nested chevrons, bisected by a thin horizontal rail with gold terminals. A 1930s private-club register — architectural, modern, confident. Scales well to app tiles and metal etching.</p>
+        <div class="use-chips">
+          <span>App tile</span>
+          <span>Business card</span>
+          <span>Signage</span>
+          <span>Metal plate</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========== 05 · THE SIGNET ========== -->
+    <article class="study">
+      <div class="study-head">
+        <div class="study-num">05</div>
+        <div class="study-tag">Signet</div>
+      </div>
+      <div class="logo-stage">
+        <svg viewBox="0 0 280 320" width="200" aria-label="Velt Private — Signet">
+          <defs>
+            <linearGradient id="g5a" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8b6f30"/>
+              <stop offset="40%" stop-color="#efd58a"/>
+              <stop offset="60%" stop-color="#ffe9b8"/>
+              <stop offset="100%" stop-color="#8b6f30"/>
+            </linearGradient>
+          </defs>
+          <!-- Outer rotated square -->
+          <rect x="55" y="55" width="170" height="170" fill="none" stroke="url(#g5a)" stroke-width="1.4" transform="rotate(45 140 140)"/>
+          <!-- Inner smaller rotated square -->
+          <rect x="72" y="72" width="136" height="136" fill="none" stroke="url(#g5a)" stroke-width="0.5" opacity="0.5" transform="rotate(45 140 140)"/>
+          <!-- Horizontal rules around the V -->
+          <line x1="92" y1="130" x2="130" y2="130" stroke="url(#g5a)" stroke-width="0.5"/>
+          <line x1="150" y1="130" x2="188" y2="130" stroke="url(#g5a)" stroke-width="0.5"/>
+          <!-- V in center -->
+          <text x="140" y="180" text-anchor="middle" font-family="Italiana, serif" font-size="94" fill="url(#g5a)">V</text>
+          <!-- Micro dots at corners -->
+          <circle cx="140" cy="20" r="2" fill="#efd58a"/>
+          <circle cx="140" cy="260" r="2" fill="#efd58a"/>
+          <circle cx="20" cy="140" r="2" fill="#efd58a"/>
+          <circle cx="260" cy="140" r="2" fill="#efd58a"/>
+          <!-- Wordmark below -->
+          <text x="140" y="298" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" letter-spacing="7" fill="#c9a961" font-weight="500">VELT PRIVATE</text>
+        </svg>
+      </div>
+      <div class="swatches">
+        <div class="swatch dark">
+          <svg viewBox="0 0 280 320" width="140" aria-hidden="true">
+            <rect x="55" y="55" width="170" height="170" fill="none" stroke="url(#g5a)" stroke-width="1.4" transform="rotate(45 140 140)"/>
+            <rect x="72" y="72" width="136" height="136" fill="none" stroke="url(#g5a)" stroke-width="0.5" opacity="0.5" transform="rotate(45 140 140)"/>
+            <line x1="92" y1="130" x2="130" y2="130" stroke="url(#g5a)" stroke-width="0.5"/>
+            <line x1="150" y1="130" x2="188" y2="130" stroke="url(#g5a)" stroke-width="0.5"/>
+            <text x="140" y="180" text-anchor="middle" font-family="Italiana, serif" font-size="94" fill="url(#g5a)">V</text>
+            <circle cx="140" cy="20" r="2" fill="#efd58a"/>
+            <circle cx="140" cy="260" r="2" fill="#efd58a"/>
+            <circle cx="20" cy="140" r="2" fill="#efd58a"/>
+            <circle cx="260" cy="140" r="2" fill="#efd58a"/>
+            <text x="140" y="298" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" letter-spacing="7" fill="#c9a961">VELT PRIVATE</text>
+          </svg>
+        </div>
+        <div class="swatch cream">
+          <svg viewBox="0 0 280 320" width="140" aria-hidden="true">
+            <rect x="55" y="55" width="170" height="170" fill="none" stroke="#6a541e" stroke-width="1.4" transform="rotate(45 140 140)"/>
+            <rect x="72" y="72" width="136" height="136" fill="none" stroke="#8b6f30" stroke-width="0.5" opacity="0.5" transform="rotate(45 140 140)"/>
+            <line x1="92" y1="130" x2="130" y2="130" stroke="#8b6f30" stroke-width="0.5"/>
+            <line x1="150" y1="130" x2="188" y2="130" stroke="#8b6f30" stroke-width="0.5"/>
+            <text x="140" y="180" text-anchor="middle" font-family="Italiana, serif" font-size="94" fill="#6a541e">V</text>
+            <circle cx="140" cy="20" r="2" fill="#8b6f30"/>
+            <circle cx="140" cy="260" r="2" fill="#8b6f30"/>
+            <circle cx="20" cy="140" r="2" fill="#8b6f30"/>
+            <circle cx="260" cy="140" r="2" fill="#8b6f30"/>
+            <text x="140" y="298" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" letter-spacing="7" fill="#6a541e">VELT PRIVATE</text>
+          </svg>
+        </div>
+      </div>
+      <div class="study-meta">
+        <h2>The Signet</h2>
+        <p>A rotated square frame — the compass points marked by four gold dots — containing a serifed V. Reads as a stamp or a seal: compact, authoritative, and distinct from the usual round monogram. Excellent on invoices and watermarks.</p>
+        <div class="use-chips">
+          <span>Invoice stamp</span>
+          <span>Watermark</span>
+          <span>Favicon</span>
+          <span>Social avatar</span>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <footer class="foot">
+    <div class="mark">VELT PRIVATE</div>
+    <div>Pick a direction and we tighten it — spacing, weight, final geometry — into a production set.</div>
+  </footer>
+
+</div>
+</body>
+</html>
